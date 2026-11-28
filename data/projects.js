@@ -1,0 +1,357 @@
+/* ==========================================================================
+   PROJECTS — the order here is the order on the Work page.
+
+   Fields
+   - id        URL slug → #/work/<id>. Lowercase, hyphenated, never change once shared.
+   - title     Project name (plain string, same in both languages).
+   - year      Shown only when confirmed. Use null to hide.
+   - filters   Any of: "business", "digital", "research", "creative".
+   - category  Short label shown on cards.
+   - status    What kind of project it is (prototype, academic, business…).
+   - cover     { src, alt } or null. Null renders a typographic cover instead of an image.
+   - tone      Optional colour of the typographic cover: "stone" (default), "sand" or "ink".
+   - summary   One or two sentences for cards.
+   - note      Optional disclaimer (e.g. not affiliated with a brand).
+   - role      Short role line for the detail page's facts column.
+   - sections  Ordered list. key = overview | objective | role | approach | outcome | learning.
+               Each has `text` (paragraphs) and/or `list` (bullet points). Omit what you don't have.
+   - gallery   Extra images: [{ src, alt, caption }]. Empty list = no gallery.
+   - links     [{ label, url }]. PDFs: url "pdf/<file>.pdf". External links open in a new tab.
+   - award     Optional id from data/recognition.js to cross-link.
+   ========================================================================== */
+window.PORTFOLIO = window.PORTFOLIO || {};
+
+window.PORTFOLIO.projects = [
+  {
+    id: "reweft",
+    title: "Reweft",
+    year: "2026",
+    filters: ["research", "digital"],
+    category: { en: "Research & Digital Product", ko: "리서치 · 디지털 프로덕트" },
+    status: { en: "Research prototype", ko: "리서치 프로토타입" },
+    tone: "ink",
+    cover: null, // add images/reweft.jpg, then set: { src: "images/reweft.jpg", alt: { en: "...", ko: "..." } }
+    summary: {
+      en: "A B2B textile exchange prototype that applies kidney exchange mechanisms and multi-way matching to the circulation of deadstock fabric.",
+      ko: "신장 교환 메커니즘과 다자간 매칭을 재고 원단 순환에 적용한 B2B 텍스타일 교환 플랫폼 프로토타입."
+    },
+    note: {
+      en: "Reweft is a research prototype. It has not been launched as a commercial platform.",
+      ko: "Reweft는 연구 단계의 프로토타입이며, 상용 서비스로 출시되지 않았습니다."
+    },
+    role: null,
+    sections: [
+      { key: "overview", text: {
+        en: ["Reweft is a prototype for a B2B textile exchange platform. It borrows the kidney exchange mechanisms used in organ donation, together with multi-way matching, and applies them to a different problem: how deadstock fabric might circulate between firms.",
+             "In a conventional marketplace, a trade only happens when one party's surplus happens to match another party's need. Reweft explores whether exchanges that cannot be completed between two firms can be completed through a cycle that involves several."],
+        ko: ["Reweft는 B2B 텍스타일 교환 플랫폼의 프로토타입입니다. 장기 기증에서 활용되는 신장 교환(kidney exchange) 메커니즘과 다자간 매칭을 기업 간 재고 원단(deadstock) 순환이라는 전혀 다른 문제에 적용했습니다.",
+             "일반적인 거래 시장에서는 한 기업의 잉여 원단과 다른 기업의 수요가 우연히 맞아떨어질 때에만 거래가 성사됩니다. Reweft는 두 기업 사이에서는 이루어질 수 없는 교환을 여러 기업이 참여하는 사이클로 완성할 수 있는지를 탐구합니다."]
+      } },
+      { key: "objective", text: {
+        en: "To explore an alternative approach to circular textile resource allocation — one built on matching what firms are willing to accept, rather than on finding a single buyer for each lot.",
+        ko: "각 원단 로트마다 한 명의 구매자를 찾는 방식이 아니라, 기업들이 수용할 수 있는 조건을 연결하는 방식으로 텍스타일 자원의 순환적 배분을 새롭게 접근해 보는 것이 목표였습니다."
+      } },
+      { key: "approach", list: {
+        en: ["Adapted kidney exchange mechanisms and multi-way matching to textile deadstock exchange.",
+             "Evaluated the mechanism through computational simulations.",
+             "Translated the model into a B2B platform prototype."],
+        ko: ["신장 교환 메커니즘과 다자간 매칭을 재고 원단 교환에 맞게 재구성했습니다.",
+             "컴퓨터 시뮬레이션으로 메커니즘을 검증했습니다.",
+             "이 모델을 B2B 플랫폼 프로토타입으로 구현했습니다."]
+      } },
+      { key: "outcome", text: {
+        en: "Recognized with the President's Award at the SUNY Korea 2026 Research Challenge.",
+        ko: "SUNY Korea 2026 Research Challenge에서 총장상(President's Award)을 수상했습니다."
+      } }
+    ],
+    gallery: [],
+    links: [],
+    award: "presidents-award-2026"
+  },
+
+  {
+    id: "style-shop",
+    title: "The Style Shop Korea",
+    year: "2026",
+    filters: ["business", "creative"],
+    category: { en: "Retail & Business", ko: "리테일 · 비즈니스" },
+    status: { en: "Campus retail initiative", ko: "캠퍼스 리테일 프로젝트" },
+    cover: null, // add images/style-shop.jpg
+    summary: {
+      en: "The launch of a campus retail initiative at SUNY Korea, coordinated across product, merchandising and creative work.",
+      ko: "상품, 머천다이징, 크리에이티브 작업을 아우르며 진행한 SUNY Korea 캠퍼스 리테일 프로젝트의 런칭."
+    },
+    note: null,
+    role: { en: "Student Coordinator", ko: "학생 코디네이터" },
+    sections: [
+      { key: "overview", text: {
+        en: "The Style Shop Korea is a campus retail initiative at SUNY Korea. As Student Coordinator from July to September 2026, I worked across the teams responsible for taking the shop from planning to its opening.",
+        ko: "The Style Shop Korea는 SUNY Korea의 캠퍼스 리테일 프로젝트입니다. 2026년 7월부터 9월까지 학생 코디네이터로서, 매장을 기획 단계에서 오픈까지 이끈 여러 팀 사이의 업무를 조율했습니다."
+      } },
+      { key: "role", list: {
+        en: ["Coordinated cross-functional teams through the launch.",
+             "Managed the project timeline, weekly deliverables and team communication.",
+             "Contributed to merchandising and product development.",
+             "Contributed to creative direction and the opening presentation."],
+        ko: ["런칭 기간 동안 여러 기능 팀 간의 협업을 조율했습니다.",
+             "프로젝트 일정과 주간 산출물, 팀 커뮤니케이션을 관리했습니다.",
+             "머천다이징과 상품 개발에 참여했습니다.",
+             "크리에이티브 디렉션과 오프닝 프레젠테이션 준비에 참여했습니다."]
+      } }
+    ],
+    gallery: [], // e.g. { src: "images/style-shop-opening-01.jpg", alt: {...}, caption: {...} }
+    links: []
+  },
+
+  {
+    id: "chanel-digital",
+    title: "Chanel Digital Experience",
+    year: null,
+    filters: ["digital", "creative"],
+    category: { en: "Brand Experience & Web", ko: "브랜드 경험 · 웹" },
+    status: { en: "Independent academic project", ko: "개인 학업 프로젝트" },
+    cover: { src: "images/web/chanel-digital.jpg", alt: { en: "Homepage of the Chanel Spring 2027 concept website", ko: "샤넬 Spring 2027 컨셉 웹사이트 메인 화면" } },
+    summary: {
+      en: "A concept website that presents an imagined Chanel Spring 2027 collection as one connected digital experience.",
+      ko: "가상의 샤넬 Spring 2027 컬렉션을 하나의 디지털 경험으로 구성한 컨셉 웹사이트."
+    },
+    note: {
+      en: "An independent academic project completed at FIT SUNY Korea. It is not affiliated with, sponsored by, or endorsed by CHANEL.",
+      ko: "FIT SUNY Korea에서 진행한 개인 학업 프로젝트로, CHANEL과 제휴하거나 후원·승인을 받은 프로젝트가 아닙니다."
+    },
+    role: { en: "Concept, research, content and site structure", ko: "컨셉 · 리서치 · 콘텐츠 · 사이트 구조" },
+    sections: [
+      { key: "overview", text: {
+        en: "Starting from a conceptual Spring 2027 collection for Chanel, I built a website that brings the brand story, product line-up, supply-chain transparency and customer journey together in a single digital experience.",
+        ko: "샤넬의 Spring 2027 컬렉션 컨셉을 바탕으로, 브랜드 스토리와 제품 구성, 공급망 투명성, 고객 여정을 하나의 디지털 경험으로 엮은 웹사이트를 제작했습니다."
+      } },
+      { key: "role", list: {
+        en: ["Collection concept development", "Traceability research", "Content structure", "Website architecture"],
+        ko: ["컬렉션 컨셉 기획", "트레이서빌리티(이력 추적) 리서치", "콘텐츠 구성", "웹사이트 구조 설계"]
+      } },
+      { key: "learning", text: {
+        en: "A luxury digital experience has to do more than present information. It needs to convey the brand's world, the logic of its products, and the grounds for trust — all at once.",
+        ko: "럭셔리 브랜드의 디지털 경험은 정보를 전달하는 데서 그치지 않고, 브랜드의 세계관과 제품 전략, 그리고 신뢰의 근거를 함께 보여 주어야 한다는 점을 배웠습니다."
+      } }
+    ],
+    gallery: [],
+    links: [
+      { label: { en: "Visit website", ko: "웹사이트 보기" }, url: "https://asutaroa.github.io/chanel-ss-2027/" }
+    ]
+  },
+
+  {
+    id: "closet-coach",
+    title: "Closet Coach",
+    year: "2025",
+    filters: ["digital", "research"],
+    category: { en: "Sustainability & Digital Service", ko: "지속가능성 · 디지털 서비스" },
+    status: { en: "Research Challenge project · Web prototype", ko: "리서치 챌린지 프로젝트 · 웹 프로토타입" },
+    cover: { src: "images/web/closet-coach.jpg", alt: { en: "Closet Coach prototype: garment analysis screen", ko: "Closet Coach 프로토타입의 의류 분석 화면" } },
+    summary: {
+      en: "An AI-powered digital wardrobe concept that makes the environmental impact of clothing easier to understand and act on.",
+      ko: "옷의 환경적 영향을 쉽게 이해하고 행동으로 옮길 수 있도록 돕는 AI 기반 디지털 옷장 서비스 컨셉."
+    },
+    note: null,
+    role: { en: "Concept, research, service planning, presentation", ko: "기획 · 리서치 · 서비스 설계 · 발표" },
+    sections: [
+      { key: "overview", text: {
+        en: "Closet Coach is an AI-powered digital wardrobe concept designed to encourage more sustainable fashion consumption. Users upload or describe a garment and receive recommendations that make its environmental impact visible, so that they can make better-informed decisions about what they buy and keep.",
+        ko: "Closet Coach는 지속가능한 패션 소비를 돕기 위해 기획한 AI 기반 디지털 옷장 서비스입니다. 사용자가 옷을 업로드하거나 설명하면, 그 옷의 환경적 영향을 한눈에 보여 주는 추천을 받아 무엇을 사고 무엇을 간직할지 더 나은 결정을 내릴 수 있습니다."
+      } },
+      { key: "role", list: {
+        en: ["Idea development and research", "Service concept development", "Presentation materials"],
+        ko: ["아이디어 기획 및 리서치", "서비스 컨셉 개발", "발표 자료 구성"]
+      } },
+      { key: "outcome", text: {
+        en: "A working web prototype built in Bubble. The project received the Provost's Award at the SUNY Korea 2025 Research Challenge.",
+        ko: "Bubble로 작동하는 웹 프로토타입을 구현했으며, SUNY Korea 2025 Research Challenge에서 Provost's Award를 수상했습니다."
+      } },
+      { key: "learning", text: {
+        en: "Sustainability resonates more when it is designed as something people can act on, rather than delivered as information alone.",
+        ko: "지속가능성은 단순한 정보 제공보다, 사용자가 실제 행동으로 옮길 수 있는 경험으로 설계될 때 더 큰 의미를 가진다는 점을 배웠습니다."
+      } }
+    ],
+    gallery: [],
+    links: [
+      { label: { en: "Open prototype", ko: "프로토타입 보기" }, url: "https://juhakim-97663.bubbleapps.io/version-test/" },
+      { label: { en: "Project PDF", ko: "프로젝트 PDF" }, url: "pdf/closet-coach.pdf" }
+    ],
+    award: "provosts-award-2025"
+  },
+
+  {
+    id: "shugong-vintage",
+    title: "Shugong Vintage",
+    year: "2023–2025",
+    filters: ["business", "creative"],
+    category: { en: "Entrepreneurship & Retail", ko: "창업 · 리테일" },
+    status: { en: "Independent business", ko: "개인 사업" },
+    tone: "sand",
+    cover: null, // add images/shugong-vintage.jpg
+    summary: {
+      en: "An independent vintage fashion business, run from March 2023 to August 2025, built on pieces sourced from Japan.",
+      ko: "일본에서 직접 소싱한 상품으로 2023년 3월부터 2025년 8월까지 운영한 빈티지 패션 브랜드."
+    },
+    note: null,
+    role: { en: "Founder & Director", ko: "창업자 · 대표" },
+    sections: [
+      { key: "overview", text: {
+        en: "Shugong Vintage was an independent vintage fashion business that I founded and ran from March 2023 to August 2025. I sourced selected pieces from Japan and handled every part of the business, from curation to the customer conversation.",
+        ko: "Shugong Vintage는 2023년 3월부터 2025년 8월까지 직접 창업해 운영한 빈티지 패션 브랜드입니다. 일본에서 상품을 셀렉해 들여왔고, 큐레이션부터 고객 응대까지 사업의 전 과정을 맡았습니다."
+      } },
+      { key: "role", list: {
+        en: ["Product sourcing from Japan", "Assortment planning and curation", "Pricing and inventory management",
+             "Customer communication and sales", "Brand identity and social media content"],
+        ko: ["일본 현지 상품 소싱", "상품 구성 기획 및 큐레이션", "가격 책정 및 재고 관리",
+             "고객 커뮤니케이션 및 판매", "브랜드 아이덴티티 및 SNS 콘텐츠 제작"]
+      } },
+      { key: "learning", text: {
+        en: "Running the business showed me firsthand how product selection, customer behavior and brand identity shape a business — the starting point for my interest in fashion.",
+        ko: "사업을 운영하며 상품 선택, 고객 행동, 브랜드 정체성이 비즈니스를 어떻게 만들어 가는지 직접 경험했고, 이것이 패션에 대한 관심의 출발점이 되었습니다."
+      } }
+    ],
+    gallery: [],
+    links: []
+  },
+
+  {
+    id: "purchasing-individuality",
+    title: "Purchasing Individuality",
+    year: "2026",
+    filters: ["research"],
+    category: { en: "Consumer Research", ko: "소비자 리서치" },
+    status: { en: "Academic research poster", ko: "학업 리서치 포스터" },
+    cover: { src: "images/web/purchasing-individuality.jpg", alt: { en: "Research poster: Why Gen Z buys secondhand — identity over sustainability", ko: "리서치 포스터: Z세대가 중고 의류를 사는 이유 — 지속가능성보다 정체성" } },
+    summary: {
+      en: "A research poster on why Gen Z buys secondhand clothing — and why self-expression matters as much as price or sustainability.",
+      ko: "Z세대가 중고 의류를 구매하는 이유, 그리고 가격이나 지속가능성만큼 자기표현이 중요하다는 점을 다룬 리서치 포스터."
+    },
+    note: null,
+    role: { en: "Research, poster design, presentation", ko: "리서치 · 포스터 구성 · 발표" },
+    sections: [
+      { key: "overview", text: {
+        en: "This research poster examines what motivates Gen Z to buy secondhand clothing. Beyond price and sustainability, the research points to self-expression and the pursuit of individuality as central motivations.",
+        ko: "Z세대의 중고 의류 소비 동기를 분석한 리서치 포스터입니다. 가격이나 지속가능성뿐 아니라, 자기표현과 개성 추구가 핵심적인 소비 동기로 작용한다는 인사이트를 도출했습니다."
+      } },
+      { key: "role", list: {
+        en: ["Research design", "Source research", "Poster structure and layout", "Presentation"],
+        ko: ["리서치 설계", "자료 조사", "포스터 구성", "발표"]
+      } },
+      { key: "learning", text: {
+        en: "Consumers are not only buying a product; they are buying meaning and a way to express who they are.",
+        ko: "소비자는 제품만이 아니라, 자신을 표현할 수 있는 의미와 경험을 함께 소비한다는 점을 배웠습니다."
+      } }
+    ],
+    gallery: [],
+    links: [
+      { label: { en: "View research poster", ko: "리서치 포스터 보기" }, url: "pdf/purchasing-individuality.pdf" }
+    ]
+  },
+
+  {
+    id: "bbw-korea",
+    title: "Bath & Body Works Korea",
+    year: null,
+    filters: ["business"],
+    category: { en: "Market Entry Strategy", ko: "시장 진출 전략" },
+    status: { en: "Conceptual project", ko: "컨셉 프로젝트" },
+    cover: { src: "images/web/bbw-korea.jpg", alt: { en: "Seoul, Scented — campaign visual for the Bath & Body Works Korea proposal", ko: "Seoul, Scented — Bath & Body Works Korea 제안 캠페인 비주얼" } },
+    summary: {
+      en: "A localization strategy for bringing Bath & Body Works to Korea, grounded in local consumer insight.",
+      ko: "한국 소비자 인사이트를 바탕으로 Bath & Body Works의 한국 시장 진출 전략을 제안한 프로젝트."
+    },
+    note: {
+      en: "An independent conceptual project. It is not affiliated with, sponsored by, or endorsed by Bath & Body Works.",
+      ko: "개인 컨셉 프로젝트로, Bath & Body Works와 제휴하거나 후원·승인을 받은 프로젝트가 아닙니다."
+    },
+    role: { en: "Research, strategy, marketing concepts", ko: "리서치 · 전략 · 마케팅 기획" },
+    sections: [
+      { key: "overview", text: {
+        en: "A localization strategy for Bath & Body Works' entry into the Korean market. Building on insights into Korean consumers, the proposal covers scent, packaging, pop-up and campaign strategy.",
+        ko: "Bath & Body Works의 한국 시장 진출을 위한 현지화 전략 프로젝트입니다. 한국 소비자 인사이트를 바탕으로 향, 패키징, 팝업, 캠페인 전략을 제안했습니다."
+      } },
+      { key: "role", list: {
+        en: ["Market research", "Consumer analysis", "Localization strategy", "Marketing idea development"],
+        ko: ["시장 조사", "소비자 분석", "현지화 전략 기획", "마케팅 아이디어 개발"]
+      } },
+      { key: "learning", text: {
+        en: "A global brand entering a new market has to keep its identity while reshaping the experience around local sensibilities and culture.",
+        ko: "글로벌 브랜드가 새로운 시장에 진입할 때는 브랜드 정체성을 지키면서도, 현지 소비자의 감성과 문화에 맞게 경험을 재구성해야 한다는 점을 배웠습니다."
+      } }
+    ],
+    gallery: [],
+    links: [
+      { label: { en: "View presentation", ko: "프레젠테이션 보기" }, url: "https://drive.google.com/file/d/1MgB1Vv27sA33J0v5I5ovA8qpMz61Hlp8/view?usp=sharing" }
+    ]
+  },
+
+  {
+    id: "closetsync",
+    title: "ClosetSync",
+    year: "2026",
+    filters: ["digital", "business"],
+    category: { en: "Fashion Tech & Service Planning", ko: "패션테크 · 서비스 기획" },
+    status: { en: "Conceptual project", ko: "컨셉 프로젝트" },
+    cover: { src: "images/web/closetsync.jpg", alt: { en: "Lean Canvas for ClosetSync, an AI digital wardrobe and smart mirror", ko: "AI 디지털 옷장 · 스마트 미러 ClosetSync의 린 캔버스" } },
+    summary: {
+      en: "A fashion-tech service concept that connects personal wardrobe data through a smart mirror.",
+      ko: "스마트 미러를 통해 개인의 옷장 데이터를 연결하는 패션테크 서비스 기획."
+    },
+    note: null,
+    role: { en: "Service concept, Lean Canvas, user flow", ko: "서비스 기획 · 린 캔버스 · 사용자 흐름" },
+    sections: [
+      { key: "overview", text: {
+        en: "ClosetSync is a service concept built around a smart mirror that connects a person's wardrobe data. A Lean Canvas was used to define the problem, the customer, the solution and the revenue model.",
+        ko: "ClosetSync는 스마트 미러를 기반으로 개인의 옷장 데이터를 연결하는 서비스 기획입니다. 린 캔버스(Lean Canvas)를 활용해 문제, 고객, 솔루션, 수익 모델을 구체화했습니다."
+      } },
+      { key: "role", list: {
+        en: ["Service idea development", "Lean Canvas", "User experience flow"],
+        ko: ["서비스 아이디어 기획", "린 캔버스 작성", "사용자 경험 흐름 구성"]
+      } },
+      { key: "learning", text: {
+        en: "In fashion tech, what matters most is not the technology itself but how naturally it solves a problem in someone's everyday life.",
+        ko: "패션테크 서비스에서는 기술 자체보다, 사용자의 일상 속 문제를 얼마나 자연스럽게 해결하는지가 중요하다는 점을 배웠습니다."
+      } }
+    ],
+    gallery: [],
+    links: [
+      { label: { en: "View project", ko: "프로젝트 보기" }, url: "https://drive.google.com/file/d/1_a_SfPoYaSyrKHPzR1UZA-a231qk33_I/view?usp=sharing" }
+    ]
+  },
+
+  {
+    id: "ctrl-ugly",
+    title: "CTRL + UGLY",
+    year: null,
+    filters: ["creative"],
+    category: { en: "Creative Direction & Fashion Film", ko: "크리에이티브 디렉션 · 패션 필름" },
+    status: { en: "Creative project", ko: "크리에이티브 프로젝트" },
+    cover: { src: "images/web/ctrl-ugly.jpg", alt: { en: "Still from the CTRL + UGLY fashion film", ko: "CTRL + UGLY 패션 필름의 한 장면" } },
+    summary: {
+      en: "A fashion film, magazine and presentation exploring digital identity and standards of beauty.",
+      ko: "디지털 정체성과 미의 기준을 주제로 제작한 패션 필름, 매거진, 프레젠테이션."
+    },
+    note: null,
+    role: { en: "Concept, storytelling, visual direction", ko: "컨셉 · 스토리텔링 · 비주얼 디렉션" },
+    sections: [
+      { key: "overview", text: {
+        en: "A fashion film project on digital identity and aesthetic standards. The idea was developed into a single creative world across three formats: a film, a magazine and a presentation.",
+        ko: "디지털 정체성과 미적 기준을 주제로 한 패션 필름 프로젝트입니다. 영상, 매거진, 프레젠테이션이라는 세 가지 형식을 통해 하나의 크리에이티브 세계관을 구성했습니다."
+      } },
+      { key: "role", list: {
+        en: ["Concept development", "Storytelling", "Visual direction", "Presentation materials"],
+        ko: ["컨셉 개발", "스토리텔링", "비주얼 방향성 기획", "발표 자료 제작"]
+      } },
+      { key: "learning", text: {
+        en: "Fashion can carry a strong message not only through products, but through image, film and narrative.",
+        ko: "패션은 제품뿐 아니라 이미지, 영상, 서사를 통해서도 강한 메시지를 전달할 수 있다는 것을 경험했습니다."
+      } }
+    ],
+    gallery: [],
+    links: [
+      { label: { en: "Watch the film", ko: "필름 보기" }, url: "https://www.youtube.com/watch?v=ufjJEcq-N0E" },
+      { label: { en: "View magazine", ko: "매거진 보기" }, url: "https://drive.google.com/file/d/1L39LWvgqVDfu3OyEjsBhA-BpGlf31uqB/view?usp=sharing" }
+    ]
+  }
+];
