@@ -221,7 +221,7 @@ window.PORTFOLIO.projects = [
     filters: ["digital", "research"],
     category: { en: "Sustainability & Digital Service", ko: "지속가능성 · 디지털 서비스" },
     status: { en: "Research Challenge project · Web prototype", ko: "Research Challenge 출품작 · 웹 프로토타입" },
-    cover: { src: "images/web/closet-coach.jpg", ratio: "1800 / 967", fit: "contain", alt: { en: "Closet Coach prototype: garment analysis screen", ko: "Closet Coach 프로토타입의 의류 분석 화면" } },
+    cover: { src: "images/web/closet-coach.jpg", ratio: "1800 / 967", cardFit: "cover", cardPosition: "50% 0%", fit: "contain", alt: { en: "Closet Coach prototype: garment analysis screen", ko: "Closet Coach 프로토타입의 의류 분석 화면" } },
     summary: {
       en: "An AI-powered digital wardrobe concept that makes the environmental impact of clothing easier to understand and act on.",
       ko: "옷의 환경적 영향을 쉽게 이해하고 행동으로 옮길 수 있도록 돕는 AI 기반 디지털 옷장 서비스 컨셉."
@@ -371,7 +371,7 @@ window.PORTFOLIO.projects = [
     filters: ["digital", "business"],
     category: { en: "Fashion Tech & Service Planning", ko: "패션테크 · 서비스 기획" },
     status: { en: "Digital product concept", ko: "디지털 프로덕트 컨셉" },
-    cover: { src: "images/web/closetsync.jpg", ratio: "1800 / 1008", fit: "contain", alt: { en: "Lean Canvas for ClosetSync, an AI digital wardrobe and smart mirror", ko: "AI 디지털 옷장 · 스마트 미러 ClosetSync의 린 캔버스" } },
+    cover: { src: "images/web/closetsync.jpg", ratio: "1800 / 1008", cardFit: "cover", cardPosition: "50% 50%", fit: "contain", alt: { en: "Lean Canvas for ClosetSync, an AI digital wardrobe and smart mirror", ko: "AI 디지털 옷장 · 스마트 미러 ClosetSync의 린 캔버스" } },
     summary: {
       en: "A fashion-tech service concept that connects personal wardrobe data through a smart mirror.",
       ko: "스마트 미러를 통해 개인의 옷장 데이터를 연결하는 패션테크 서비스 기획."

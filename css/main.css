@@ -392,7 +392,7 @@ html.motion [data-reveal].is-visible { opacity: 1; transform: none; }
   overflow: hidden;
   background: var(--surface);
 }
-.media--card { aspect-ratio: 16 / 10.5; }
+.media--card { aspect-ratio: 16 / 8.8; }
 .media--wide { aspect-ratio: 16 / 9.5; }
 .media--tall { aspect-ratio: 4 / 5; }
 .media--detail { aspect-ratio: 16 / 9.5; }
@@ -662,7 +662,7 @@ html[lang="ko"] .section-title { font-size: clamp(32px, 3.6vw, 52px); line-heigh
 .features { container-type: inline-size; }
 .feature--1, .feature--3 { grid-column: 1 / span 6; }
 .feature--2, .feature--4 { grid-column: 7 / span 6; }
-.features .media { aspect-ratio: 16 / 10.25; }
+.features .media { aspect-ratio: 16 / 8.8; }
 .feature__link { display: block; }
 .feature__text { margin-top: 22px; }
 .feature__title {
