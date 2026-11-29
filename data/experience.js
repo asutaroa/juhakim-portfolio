@@ -6,7 +6,7 @@
    - role, org, place, period
    - summary         One line under the title.
    - points          Bullet points of responsibilities.
-   - teams           Optional list of team names, drawn as an organisational structure.
+   - teams           Optional list of team names, drawn as an organizational chart.
    - ongoing         Optional note about work still in progress.
    - project         Optional project id (data/projects.js) to link to.
    - images          Optional [{ src, alt, caption }] — authentic photographs only.
@@ -22,18 +22,18 @@ window.PORTFOLIO.experience = [
     place: { en: "Fashion Institute of Technology, SUNY Korea", ko: "Fashion Institute of Technology, SUNY Korea" },
     period: { en: "June 2026 – Present", ko: "2026년 6월 – 현재" },
     summary: {
-      en: "Leading a student organisation of six functional teams, from strategy and recruitment to day-to-day operations.",
-      ko: "전략 수립과 신입 회원 모집부터 일상적인 운영까지, 여섯 개 기능 팀으로 구성된 학생 조직을 이끌고 있습니다."
+      en: "Leading a student organization of six functional teams, from strategy and recruitment to day-to-day operations.",
+      ko: "6개 부서로 구성된 동아리를 이끌며 운영 전략 수립부터 신입 회원 모집, 일상 운영까지 총괄하고 있습니다."
     },
     points: {
       en: ["Lead six functional teams: Design, Merchandising, Marketing, Visual Merchandising, Retail Operations, and Finance.",
            "Oversee the recruitment and onboarding of approximately 20 new members.",
            "Direct cross-functional projects, strategic planning, and club operations.",
            "Lead the development of the FIT 10th Anniversary and SUNY Korea merchandise collections, targeting Spring 2027."],
-      ko: ["디자인, 머천다이징, 마케팅, 비주얼 머천다이징, 리테일 운영, 재무 등 여섯 개 기능 팀을 이끌고 있습니다.",
-           "약 20명의 신입 회원 모집과 온보딩을 총괄합니다.",
-           "팀 간 협업 프로젝트와 전략 기획, 동아리 운영 전반을 지휘합니다.",
-           "2027년 봄을 목표로 FIT 10주년 기념 및 SUNY Korea 머천다이즈 컬렉션 개발을 이끌고 있습니다."]
+      ko: ["디자인, 머천다이징, 마케팅, 비주얼 머천다이징, 리테일 운영, 재무 등 6개 부서를 총괄합니다.",
+           "약 20명 규모의 신입 회원 모집과 온보딩을 책임지고 있습니다.",
+           "부서 간 협업 프로젝트와 전략 기획 등 동아리 운영 전반을 이끌고 있습니다.",
+           "2027년 봄 출시를 목표로 FIT 10주년 기념 컬렉션과 SUNY Korea 머천다이즈 컬렉션 개발을 이끌고 있습니다."]
     },
     teams: {
       en: ["Design", "Merchandising", "Marketing", "Visual Merchandising", "Retail Operations", "Finance"],
@@ -41,7 +41,7 @@ window.PORTFOLIO.experience = [
     },
     ongoing: {
       en: "In development — FIT 10th Anniversary and SUNY Korea merchandise collections, targeting Spring 2027.",
-      ko: "개발 진행 중 — FIT 10주년 기념 및 SUNY Korea 머천다이즈 컬렉션 (2027년 봄 목표)"
+      ko: "개발 진행 중 — FIT 10주년 기념 컬렉션과 SUNY Korea 머천다이즈 컬렉션 (2027년 봄 출시 목표)"
     },
     project: null,
     images: [] // add images/msc.jpg here when available
@@ -55,13 +55,13 @@ window.PORTFOLIO.experience = [
     period: { en: "July 2026 – September 2026", ko: "2026년 7월 – 2026년 9월" },
     summary: {
       en: "Coordinated the launch of a campus retail initiative across several teams.",
-      ko: "여러 팀이 함께한 캠퍼스 리테일 프로젝트의 런칭을 조율했습니다."
+      ko: "여러 팀이 참여한 캠퍼스 리테일 프로젝트의 런칭 과정을 조율했습니다."
     },
     points: {
       en: ["Coordinated cross-functional teams for the launch of a campus retail initiative.",
            "Managed project timelines, weekly deliverables, and team communication.",
            "Contributed to product development, merchandising, creative direction, and the opening presentation."],
-      ko: ["캠퍼스 리테일 프로젝트 런칭을 위해 여러 기능 팀 간의 협업을 조율했습니다.",
+      ko: ["캠퍼스 리테일 프로젝트 런칭을 위해 여러 팀 간의 협업을 조율했습니다.",
            "프로젝트 일정과 주간 산출물, 팀 커뮤니케이션을 관리했습니다.",
            "상품 개발, 머천다이징, 크리에이티브 디렉션, 오프닝 프레젠테이션에 참여했습니다."]
     },
@@ -77,7 +77,7 @@ window.PORTFOLIO.experience = [
     period: { en: "August 2026", ko: "2026년 8월" },
     summary: {
       en: "Supported on-site operations at a textile and fashion trade exhibition.",
-      ko: "섬유·패션 전시회의 현장 운영을 지원했습니다."
+      ko: "섬유·패션 전문 전시회의 현장 운영을 지원했습니다."
     },
     points: {
       en: ["Supported on-site exhibition operations.",
@@ -86,8 +86,8 @@ window.PORTFOLIO.experience = [
            "Gained firsthand exposure to textile sourcing and the wider fashion industry."],
       ko: ["전시 현장 운영을 지원했습니다.",
            "업계 관계자와 방문객을 응대했습니다.",
-           "세미나, 특별 전시, 부대 행사 운영을 도왔습니다.",
-           "원단 소싱과 패션 산업 전반을 현장에서 직접 접했습니다."]
+           "세미나, 특별 전시, 부대 행사 운영을 지원했습니다.",
+           "원단 소싱 과정과 패션 산업 전반을 현장에서 직접 경험했습니다."]
     },
     project: null,
     images: [] // add images/preview-in-seoul.jpg here when available
@@ -101,15 +101,15 @@ window.PORTFOLIO.experience = [
     period: { en: "March 2023 – August 2025", ko: "2023년 3월 – 2025년 8월" },
     summary: {
       en: "Founded and ran an independent vintage fashion business.",
-      ko: "빈티지 패션 브랜드를 직접 창업해 운영했습니다."
+      ko: "빈티지 패션 사업을 직접 창업해 운영했습니다."
     },
     points: {
       en: ["Founded and operated an independent vintage fashion business.",
            "Sourced selected fashion pieces from Japan.",
            "Managed product curation, pricing, inventory, customer communication, and sales.",
            "Created social media content and maintained a consistent brand identity."],
-      ko: ["빈티지 패션 브랜드를 창업하고 운영했습니다.",
-           "일본에서 상품을 직접 셀렉해 소싱했습니다.",
+      ko: ["빈티지 패션 사업을 창업하고 운영했습니다.",
+           "일본에서 상품을 직접 선별해 소싱했습니다.",
            "상품 큐레이션, 가격 책정, 재고 관리, 고객 커뮤니케이션, 판매를 담당했습니다.",
            "SNS 콘텐츠를 제작하며 일관된 브랜드 아이덴티티를 유지했습니다."]
     },

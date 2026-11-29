@@ -25,7 +25,7 @@ pdf/                  PDFs (project documents, resume)
 
 | URL | Page |
 |---|---|
-| `#/home` | Homepage (hero, highlights, four featured projects) |
+| `#/home` | Homepage (hero with current studies, Selected Highlights, four featured projects) |
 | `#/work` | All projects, with filters |
 | `#/work/<id>` | Project detail, e.g. `#/work/reweft` |
 | `#/experience` | Experience |
@@ -50,16 +50,22 @@ If a Korean version is missing, the English text is shown.
 2. Copy an existing entry in `data/projects.js`, give it a new `id` (this becomes the URL), and fill in the fields. Leave out any section you don't have — it simply won't appear.
 3. To feature it on the homepage, add its `id` to `featuredProjects` in `data/site.js`.
 
-### Add a photograph to a project, experience or award
-Add an object to its `gallery` (projects) or `images` (experience, awards) list:
+### Add photographs to a project, experience or award
+Add objects to its `gallery` (projects) or `images` (experience, awards) list — as many as you like:
 
 ```js
-{ src: "images/style-shop-opening-01.jpg",
+{ src: "images/web/style-shop-01.jpg",
   alt: { en: "Opening day at The Style Shop Korea", ko: "The Style Shop Korea 오프닝 현장" },
-  caption: { en: "Opening day, September 2026", ko: "오프닝, 2026년 9월" } }
+  caption: { en: "Opening day", ko: "오프닝 당일" } }
 ```
 
-To give a project a cover image, set `cover: { src: "...", alt: { en, ko } }`. Projects without a cover use a typographic cover automatically. If an image file is missing, the site falls back gracefully instead of showing a broken image.
+- Photographs fill a 3:2 frame (the first image of a project gallery is 16:9). If the crop cuts something important, add `position: "50% 30%"` (horizontal, vertical focal point).
+- Posters, slides and screenshots: add `fit: "contain"` — they are then shown whole on a stone mat, never cropped.
+- Every image opens full-screen (uncropped, with its caption) when clicked.
+
+To give a project a cover image, set `cover: { src: "...", fit: "contain" | "cover", position: "...", alt: { en, ko } }`. Projects without a cover use a typographic cover automatically. If an image file is missing, the site falls back gracefully (typographic cover, or the image is left out) instead of showing a broken image.
+
+See **`CONTENT-CHECKLIST.md`** for the assets and details still to be supplied.
 
 ### Update experience or awards
 Edit `data/experience.js` or `data/recognition.js`. To link an entry to a project, set `project: "<project id>"`.
@@ -68,7 +74,7 @@ Edit `data/experience.js` or `data/recognition.js`. To link an entry to a projec
 Edit `data/ui.js` (navigation, buttons, page intros) or the `{ en, ko }` text in the other data files.
 
 ### Replace the resume
-Upload the PDF as **`pdf/juha-kim-resume.pdf`** (same name every time). The CV link, "View resume" and "Download resume" buttons switch on automatically. Until that file exists, they become a "Request CV" email link — never a broken link. (To use a different filename, change `resume.file` in `data/site.js`.)
+Upload the PDF as **`pdf/juha-kim-resume.pdf`** (same name every time). The "CV" navigation link (opens the PDF in a new tab), "View Resume" and "Download Resume" (saved as `Juha_Kim_Resume.pdf`) appear automatically. Until that file exists they are simply not shown — never a broken link. (To use a different filename, change `resume.file` / `resume.downloadName` in `data/site.js`.)
 
 ## Asset naming
 
@@ -78,6 +84,10 @@ Upload the PDF as **`pdf/juha-kim-resume.pdf`** (same name every time). The CV l
 - PDFs: `pdf/<project-id>.pdf`
 - Put the original in `images/`, and a web copy (long edge ≤ 1800px) in `images/web/`. On a Mac:
   `sips -Z 1800 -s format jpeg -s formatOptions 80 images/x.jpg --out images/web/x.jpg`
+
+## Cache busting
+
+`index.html` loads the CSS and scripts with a `?v=…` version. After changing a file in `css/`, `js/` or `data/`, bump that number so returning visitors get the new version.
 
 ## Preview locally
 

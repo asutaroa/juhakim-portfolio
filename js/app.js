@@ -69,6 +69,10 @@
     for (var i = 0; i < projects.length; i++) if (projects[i].id === id) return projects[i];
     return null;
   }
+  /* Korean award titles carry the official English name on a second line. */
+  function awardAlt(a) {
+    return state.lang === "ko" && a.officialName ? a.officialName : "";
+  }
   function awardById(id) {
     for (var i = 0; i < recognition.awards.length; i++) if (recognition.awards[i].id === id) return recognition.awards[i];
     return null;
@@ -77,6 +81,7 @@
   function image(src, alt, opts) {
     opts = opts || {};
     return '<img src="' + esc(src) + '" alt="' + esc(t(alt)) + '"' +
+      (opts.position ? ' style="object-position:' + esc(opts.position) + '"' : "") +
       (opts.eager ? ' fetchpriority="high"' : ' loading="lazy"') + ' decoding="async">';
   }
 
@@ -86,29 +91,45 @@
     opts = opts || {};
     var tone = p.tone || "stone";
     var hasImg = p.cover && p.cover.src;
-    return '<div class="media media--' + (opts.ratio || "card") + ' tone-' + esc(tone) + (hasImg ? "" : " is-typographic") + '" data-media>' +
+    var fit = hasImg && p.cover.fit === "contain" ? " media--contain" : "";
+    return '<div class="media media--' + (opts.ratio || "card") + fit + ' tone-' + esc(tone) + (hasImg ? "" : " is-typographic") + '" data-media>' +
       '<div class="type-cover" aria-hidden="' + (hasImg ? "true" : "false") + '">' +
         '<span class="type-cover__meta">' + esc(t(p.status)) + '</span>' +
         '<span class="type-cover__title">' + esc(p.title) + '</span>' +
         '<span class="type-cover__meta type-cover__meta--end">' + esc(p.year || "") + '</span>' +
       '</div>' +
-      (hasImg ? image(p.cover.src, p.cover.alt, opts) : "") +
+      (hasImg ? image(p.cover.src, p.cover.alt, { eager: opts.eager, position: p.cover.position }) : "") +
     '</div>';
   }
 
-  /* ---------- resume -------------------------------------------------- */
-  function resumeHref() { return site.resume.file; }
-  function cvMailto() {
-    return "mailto:" + site.contact.email + "?subject=" + encodeURIComponent(u("contact.cvSubject") + " — " + site.name);
+  /* A set of images (project gallery, experience or award photographs).
+     Each opens in the full-screen viewer; photographs fill a 3:2 frame,
+     documents (fit: "contain") are shown whole on a mat. */
+  function figures(list, cls) {
+    if (!list || !list.length) return "";
+    return '<div class="figures ' + (cls || "") + (list.length === 1 ? " figures--single" : "") + '" data-gallery>' +
+      list.map(function (g, i) {
+        var contain = g.fit === "contain";
+        return '<figure class="figure" data-media>' +
+          '<button type="button" class="figure__open" data-index="' + i + '" data-src="' + esc(g.src) + '" data-caption="' + esc(t(g.caption)) + '" data-alt="' + esc(t(g.alt)) + '">' +
+            '<span class="media media--photo' + (contain ? " media--contain" : "") + '">' + image(g.src, g.alt, { position: g.position }) + "</span>" +
+            '<span class="visually-hidden">' + esc(u("gallery.open")) + "</span>" +
+          "</button>" +
+          (g.caption ? '<figcaption class="caption">' + esc(t(g.caption)) + "</figcaption>" : "") +
+        "</figure>";
+      }).join("") + "</div>";
   }
+
+  /* ---------- resume -------------------------------------------------- */
+  /* The resume links only appear once pdf/juha-kim-resume.pdf exists,
+     so visitors never meet a broken link or a dead download button. */
+  function resumeHref() { return site.resume.file; }
   function resumeActions(cls) {
+    if (state.resume !== true) return "";
     cls = cls || "btn";
-    if (state.resume === true) {
-      return '<a class="' + cls + '" href="' + esc(resumeHref()) + '" target="_blank" rel="noopener">' + esc(u("cta.resume")) + ARROW_OUT +
-        '<span class="visually-hidden"> ' + esc(u("a11y.pdf") + " " + u("a11y.opensNewTab")) + '</span></a>' +
-        '<a class="' + cls + ' ' + cls + '--quiet" href="' + esc(resumeHref()) + '" download="' + esc(site.resume.downloadName) + '">' + esc(u("cta.download")) + '<span class="arrow" aria-hidden="true">↓</span></a>';
-    }
-    return '<a class="' + cls + '" href="' + esc(cvMailto()) + '">' + esc(u("cta.requestCv")) + ARROW + "</a>";
+    return '<a class="' + cls + '" href="' + esc(resumeHref()) + '" target="_blank" rel="noopener">' + esc(u("cta.resume")) + ARROW_OUT +
+      '<span class="visually-hidden"> ' + esc(u("a11y.pdf") + " " + u("a11y.opensNewTab")) + '</span></a>' +
+      '<a class="' + cls + ' btn--quiet" href="' + esc(resumeHref()) + '" download="' + esc(site.resume.downloadName) + '">' + esc(u("cta.download")) + '<span class="arrow" aria-hidden="true">↓</span></a>';
   }
   function checkResume() {
     if (!window.fetch || location.protocol === "file:") { setResume(false); return; }
@@ -144,8 +165,13 @@
     }).join("");
 
     var highlights = site.highlights.map(function (x) {
-      return '<div class="stat" data-reveal><dt class="stat__label">' + esc(t(x.label)) + '</dt><dd class="stat__value display">' + esc(x.value) + "</dd></div>";
+      return '<li class="profile__item" data-reveal><a class="profile__link" href="' + esc(x.link) + '">' +
+        '<span class="profile__label">' + esc(u(x.label)) + "</span>" +
+        '<span class="profile__title display">' + esc(t(x.title)) + "</span>" +
+        asList(x.lines).map(function (l) { return '<span class="profile__line">' + esc(l) + "</span>"; }).join("") +
+        ARROW + "</a></li>";
     }).join("");
+    var st = h.status;
 
     var featured = site.featuredProjects.map(projectById).filter(Boolean).map(function (p, i) {
       return '<article class="feature feature--' + (i + 1) + '" data-reveal>' +
@@ -174,6 +200,11 @@
           '<p class="eyebrow" data-reveal>' + esc(t(h.eyebrow)) + "</p>" +
           '<h1 class="hero__title display" data-reveal>' + title + "</h1>" +
           '<p class="hero__intro" data-reveal>' + esc(t(h.intro)) + "</p>" +
+          '<p class="hero__status" data-reveal>' +
+            '<span class="hero__status-label">' + esc(t(st.label)) + "</span>" +
+            '<span class="hero__status-school">' + esc(t(st.school)) + "</span>" +
+            '<span class="hero__status-program">' + esc(t(st.program)) + "</span>" +
+          "</p>" +
           '<div class="actions" data-reveal>' +
             '<a class="btn btn--solid" href="#/work">' + esc(u("cta.explore")) + ARROW + "</a>" +
             resumeActions("btn") +
@@ -185,9 +216,9 @@
         "</figure>" +
       "</section>" +
 
-      '<section class="highlights container" aria-labelledby="hl-title">' +
-        '<h2 class="eyebrow" id="hl-title">' + esc(u("home.highlights")) + "</h2>" +
-        '<dl class="stats">' + highlights + "</dl>" +
+      '<section class="profile container" aria-labelledby="hl-title">' +
+        '<h2 class="profile__heading display" id="hl-title" data-reveal>' + esc(u("home.highlights")) + "</h2>" +
+        '<ul class="profile__list">' + highlights + "</ul>" +
       "</section>" +
 
       '<section class="featured container" aria-labelledby="fw-title">' +
@@ -252,7 +283,7 @@
       return '<button type="button" class="filter" data-filter="' + f + '" aria-pressed="' + (state.filter === f) + '">' + esc(u("filter." + f)) + "</button>";
     }).join("");
     return '<div class="page page--work">' +
-      pageHead(u("nav.work"), u("work.title"), u("work.intro")) +
+      pageHead(u("work.eyebrow"), u("work.title"), u("work.intro")) +
       '<div class="container">' +
         '<div class="filter-bar" data-reveal>' +
           '<div class="filters" role="group" aria-label="' + esc(u("filter.label")) + '">' + filters + "</div>" +
@@ -289,7 +320,7 @@
       return "<div><dt>" + esc(u(f[0])) + "</dt><dd>" + esc(f[1]) + "</dd></div>";
     }).join("");
     if (award) {
-      facts += "<div><dt>" + esc(u("project.award")) + "</dt><dd>" + esc(t(award.title)) + "<br><span class=\"muted\">" + esc(t(award.event)) + "</span></dd></div>";
+      facts += "<div><dt>" + esc(u("project.award")) + "</dt><dd>" + esc(t(award.title)) + (awardAlt(award) ? " (" + esc(awardAlt(award)) + ")" : "") + "<br><span class=\"muted\">" + esc(t(award.event)) + "</span></dd></div>";
     }
 
     var sections = (p.sections || []).map(function (s) { n++; return section(s.key, s, n); }).join("");
@@ -299,10 +330,7 @@
       n++;
       gallery = '<section class="detail-section detail-section--wide" data-reveal>' +
         '<h2 class="detail-section__label"><span class="num">' + pad(n) + "</span>" + esc(u("project.gallery")) + "</h2>" +
-        '<div class="gallery">' + p.gallery.map(function (g) {
-          return '<figure class="gallery__item" data-media>' + image(g.src, g.alt) +
-            (g.caption ? '<figcaption class="caption">' + esc(t(g.caption)) + "</figcaption>" : "") + "</figure>";
-        }).join("") + "</div></section>";
+        figures(p.gallery, "gallery") + "</section>";
     }
 
     var links = "";
@@ -352,14 +380,16 @@
   views.experience = function () {
     var items = experience.map(function (x) {
       var proj = x.project ? projectById(x.project) : null;
-      var teams = x.teams ? '<div class="org" aria-label="' + esc(u("exp.teams")) + '">' +
-        '<p class="org__head">' + esc(t(x.role)) + "</p>" +
-        '<ol class="org__teams">' + asList(x.teams).map(function (tm, i) {
-          return '<li><span class="num">' + pad(i + 1) + "</span>" + esc(tm) + "</li>";
-        }).join("") + "</ol></div>" : "";
-      var imgs = (x.images || []).length ? '<div class="exp-images">' + x.images.map(function (g) {
-        return '<figure data-media>' + image(g.src, g.alt) + (g.caption ? '<figcaption class="caption">' + esc(t(g.caption)) + "</figcaption>" : "") + "</figure>";
-      }).join("") + "</div>" : "";
+      /* Organizational chart: one head, a single connector, parallel teams. */
+      var teams = x.teams ? '<figure class="org" aria-label="' + esc(u("exp.teams") + " — " + t(x.org)) + '">' +
+        '<figcaption class="org__caption">' + esc(u("exp.teams")) + "</figcaption>" +
+        '<div class="org__chart" style="--n:' + asList(x.teams).length + '">' +
+          '<p class="org__head">' + esc(t(x.role)) + "</p>" +
+          '<ul class="org__teams">' + asList(x.teams).map(function (tm) {
+            return '<li class="org__team"><span>' + esc(tm) + "</span></li>";
+          }).join("") + "</ul>" +
+        "</div></figure>" : "";
+      var imgs = figures(x.images, "exp-images");
       return '<article class="exp" id="' + esc(x.id) + '" data-reveal>' +
         '<div class="exp__aside">' +
           '<p class="exp__period">' + esc(t(x.period)) + "</p>" +
@@ -378,7 +408,7 @@
       "</article>";
     }).join("");
     return '<div class="page page--experience">' +
-      pageHead(u("nav.experience"), u("exp.title"), u("exp.intro")) +
+      pageHead(u("exp.eyebrow"), u("exp.title"), u("exp.intro")) +
       '<div class="container exp-list">' + items + "</div>" +
     "</div>";
   };
@@ -386,13 +416,12 @@
   views.recognition = function () {
     var awards = recognition.awards.map(function (a) {
       var proj = a.project ? projectById(a.project) : null;
-      var imgs = (a.images || []).length ? '<div class="award__images">' + a.images.map(function (g) {
-        return '<figure data-media>' + image(g.src, g.alt) + (g.caption ? '<figcaption class="caption">' + esc(t(g.caption)) + "</figcaption>" : "") + "</figure>";
-      }).join("") + "</div>" : "";
+      var imgs = figures(a.images, "award__images");
       return '<li class="award" id="' + esc(a.id) + '" data-reveal>' +
         '<p class="award__year display">' + esc(a.year) + "</p>" +
         '<div class="award__head">' +
-          '<h3 class="award__title display">' + esc(t(a.title)) + "</h3>" +
+          '<h3 class="award__title display">' + esc(t(a.title)) +
+            (awardAlt(a) ? '<span class="award__alt" lang="en">' + esc(awardAlt(a)) + "</span>" : "") + "</h3>" +
           '<p class="award__event">' + esc(t(a.event)) + "</p>" +
           '<p class="award__date">' + esc(t(a.date)) + "</p>" +
         "</div>" +
@@ -410,7 +439,7 @@
     }).join("");
 
     return '<div class="page page--recognition">' +
-      pageHead(u("nav.recognition"), u("rec.title"), u("rec.intro")) +
+      pageHead(u("rec.eyebrow"), u("rec.title"), u("rec.intro")) +
       '<section class="container block" aria-labelledby="aw-title">' +
         '<h2 class="block__label eyebrow" id="aw-title">' + esc(u("rec.awards")) + "</h2>" +
         '<ol class="awards">' + awards + "</ol>" +
@@ -421,7 +450,7 @@
       "</section>" +
       '<section class="container block" aria-labelledby="ac-title">' +
         '<h2 class="block__label eyebrow" id="ac-title">' + esc(u("rec.academic")) + "</h2>" +
-        '<ul class="plain-rows"><li class="plain-row" data-reveal><span class="plain-row__title display">3.97</span>' +
+        '<ul class="plain-rows"><li class="plain-row" data-reveal><span class="plain-row__title display">3.97 / 4.00</span>' +
         '<span class="plain-row__desc">' + esc(u("rec.gpa")) + "</span></li></ul>" +
       "</section>" +
     "</div>";
@@ -468,14 +497,14 @@
     var c = site.contact;
     return '<div class="page page--contact">' +
       '<section class="contact container">' +
-        '<p class="eyebrow" data-reveal>' + esc(u("nav.contact")) + "</p>" +
+        '<p class="eyebrow" data-reveal>' + esc(u("contact.eyebrow")) + "</p>" +
         '<h1 class="contact__title display" data-reveal>' + esc(u("contact.title")) + "</h1>" +
         '<p class="contact__intro" data-reveal>' + esc(u("contact.intro")) + "</p>" +
         '<dl class="contact__list" data-reveal>' +
           '<div class="contact__row"><dt>' + esc(u("contact.email")) + '</dt><dd><a class="contact__big display" href="mailto:' + esc(c.email) + '">' + esc(c.email) + "</a></dd></div>" +
           '<div class="contact__row"><dt>' + esc(u("contact.linkedin")) + '</dt><dd><a class="contact__big display" href="' + esc(c.linkedin) + '" target="_blank" rel="noopener noreferrer">' +
             esc(u("contact.linkedinCta")) + ARROW_OUT + '<span class="visually-hidden"> ' + esc(u("a11y.opensNewTab")) + "</span></a></dd></div>" +
-          '<div class="contact__row"><dt>' + esc(u("contact.resume")) + '</dt><dd class="actions">' + resumeActions("btn btn--light") + "</dd></div>" +
+          (state.resume === true ? '<div class="contact__row"><dt>' + esc(u("contact.resume")) + '</dt><dd class="actions">' + resumeActions("btn") + "</dd></div>" : "") +
         "</dl>" +
       "</section>" +
     "</div>";
@@ -492,17 +521,15 @@
 
   /* ---------- chrome: nav + footer ------------------------------------ */
   function cvNavItem() {
-    if (state.resume === true) {
-      return '<a class="nav-link" href="' + esc(resumeHref()) + '" target="_blank" rel="noopener">' + esc(u("nav.cv")) +
-        '<span class="nav-link__ext" aria-hidden="true">↗</span><span class="visually-hidden"> ' + esc(u("a11y.pdf") + " " + u("a11y.opensNewTab")) + "</span></a>";
-    }
-    return '<a class="nav-link" href="' + esc(cvMailto()) + '" title="' + esc(u("cta.requestCv")) + '">' + esc(u("nav.cv")) + "</a>";
+    if (state.resume !== true) return "";
+    return "<li>" + '<a class="nav-link" href="' + esc(resumeHref()) + '" target="_blank" rel="noopener">' + esc(u("nav.cv")) +
+      '<span class="nav-link__ext" aria-hidden="true">↗</span><span class="visually-hidden"> ' + esc(u("a11y.pdf") + " " + u("a11y.opensNewTab")) + "</span></a></li>";
   }
 
   function renderChrome() {
     $("#navList").innerHTML = NAV.map(function (k) {
       return '<li><a class="nav-link" href="#/' + k + '" data-route="' + k + '">' + esc(u("nav." + k)) + "</a></li>";
-    }).join("") + "<li>" + cvNavItem() + "</li>";
+    }).join("") + cvNavItem();
 
     var year = new Date().getFullYear();
     $("#siteFooter").innerHTML = '<div class="footer-inner container">' +
@@ -660,8 +687,68 @@
     } else {
       var fig = media.closest("figure") || media;
       fig.hidden = true;
+      // if a whole gallery is missing, drop its section too
+      var group = fig.closest("[data-gallery]");
+      if (group && !$$("figure:not([hidden])", group).length) {
+        group.hidden = true;
+        var sec = group.closest(".detail-section");
+        if (sec) sec.hidden = true;
+      }
     }
   }, true);
+
+  /* ---------- image viewer -------------------------------------------- */
+  var viewer = { el: null, items: [], i: 0, opener: null };
+  function buildViewer() {
+    var d = document.createElement("dialog");
+    d.className = "viewer";
+    d.innerHTML = '<div class="viewer__inner">' +
+      '<figure class="viewer__figure"><img class="viewer__img" alt=""><figcaption class="viewer__caption caption"></figcaption></figure>' +
+      '<div class="viewer__bar">' +
+        '<span class="viewer__count num"></span>' +
+        '<span class="viewer__nav">' +
+          '<button type="button" class="viewer__btn" data-viewer="prev"><span aria-hidden="true">←</span><span class="visually-hidden" data-label="gallery.prev"></span></button>' +
+          '<button type="button" class="viewer__btn" data-viewer="next"><span aria-hidden="true">→</span><span class="visually-hidden" data-label="gallery.next"></span></button>' +
+        "</span>" +
+        '<button type="button" class="viewer__btn viewer__close" data-viewer="close"><span data-label="gallery.close"></span><span aria-hidden="true">×</span></button>' +
+      "</div></div>";
+    document.body.appendChild(d);
+    d.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-viewer]");
+      if (b) { var a = b.getAttribute("data-viewer"); if (a === "close") d.close(); else showItem(viewer.i + (a === "next" ? 1 : -1)); return; }
+      if (e.target === d || e.target.classList.contains("viewer__inner")) d.close();
+    });
+    d.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") showItem(viewer.i + 1);
+      if (e.key === "ArrowLeft") showItem(viewer.i - 1);
+    });
+    d.addEventListener("close", function () { document.body.classList.remove("viewer-open"); if (viewer.opener) viewer.opener.focus(); });
+    viewer.el = d;
+  }
+  function showItem(i) {
+    var n = viewer.items.length;
+    viewer.i = (i + n) % n;
+    var b = viewer.items[viewer.i], d = viewer.el;
+    var img = $(".viewer__img", d);
+    img.src = b.getAttribute("data-src");
+    img.alt = b.getAttribute("data-alt") || "";
+    $(".viewer__caption", d).textContent = b.getAttribute("data-caption") || "";
+    $(".viewer__count", d).textContent = n > 1 ? pad(viewer.i + 1) + " / " + pad(n) : "";
+    $(".viewer__nav", d).hidden = n < 2;
+  }
+  function openViewer(btn) {
+    if (!viewer.el) buildViewer();
+    var d = viewer.el;
+    d.setAttribute("aria-label", u("gallery.dialog"));
+    $$("[data-label]", d).forEach(function (el) { el.textContent = u(el.getAttribute("data-label")); });
+    var group = btn.closest("[data-gallery]");
+    viewer.items = $$(".figure__open", group).filter(function (b) { return !b.closest("figure").hidden; });
+    viewer.opener = btn;
+    showItem(viewer.items.indexOf(btn));
+    document.body.classList.add("viewer-open");
+    if (d.showModal) d.showModal(); else d.setAttribute("open", "");
+    $(".viewer__close", d).focus();
+  }
 
   /* ---------- mobile menu --------------------------------------------- */
   var menuToggle = $("#menuToggle");
@@ -707,6 +794,8 @@
       }
       return;
     }
+    var fig = e.target.closest(".figure__open");
+    if (fig) { openViewer(fig); return; }
     if (e.target.closest("#toTop")) {
       window.scrollTo({ top: 0, behavior: motionQuery.matches ? "auto" : "smooth" });
       $(".wordmark").focus({ preventScroll: true });

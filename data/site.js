@@ -10,38 +10,57 @@ window.PORTFOLIO.site = {
 
   /* Public contact details. Only what is listed here appears on the site. */
   contact: {
-    email: "kimjuha1110@gmail.com",
+    email: "juha_kim@fitnyc.edu",
     linkedin: "https://www.linkedin.com/in/juha-kim-88a523395/"
   },
 
-  /* Resume. Upload the PDF to this exact path and the site picks it up automatically.
-     While the file is missing, every resume button becomes a "Request CV" email link. */
+  /* Resume. Upload the PDF to this exact path and the site picks it up automatically:
+     the CV link, "View Resume" and "Download Resume" appear once the file exists.
+     While it is missing, those links are simply not shown (never a broken link). */
   resume: {
     file: "pdf/juha-kim-resume.pdf",
-    downloadName: "Juha-Kim-Resume.pdf"
+    downloadName: "Juha_Kim_Resume.pdf"
   },
 
   portrait: { src: "images/profile.jpg", alt: { en: "Portrait of Juha Kim", ko: "김주하 프로필 사진" } },
   aboutImage: { src: "images/web/about.jpg", alt: { en: "A collection of personal photographs of Juha Kim", ko: "김주하의 일상 사진 모음" } },
 
   hero: {
-    eyebrow: { en: "Personal Portfolio", ko: "Personal Portfolio" },
+    eyebrow: { en: "Juha Kim — Portfolio", ko: "김주하 — 포트폴리오" },
     title: { en: ["Fashion.", "Business.", "Innovation."], ko: ["Fashion.", "Business.", "Innovation."] },
     intro: {
-      en: "Exploring the intersection of fashion, business, and technology.",
-      ko: "패션과 비즈니스, 그리고 기술이 만나는 지점을 탐구합니다."
+      en: "Fashion Business Management student at FIT SUNY Korea, exploring the intersection of fashion, business, research, and technology.",
+      ko: "FIT SUNY Korea에서 패션경영을 전공하며, 패션과 비즈니스, 리서치, 기술이 만나는 지점을 탐구하고 있습니다."
     },
-    caption: {
-      en: "Juha Kim — Fashion Business Management, FIT SUNY Korea",
-      ko: "김주하 — FIT SUNY Korea 패션비즈니스경영"
-    }
+    /* Current academic status, shown under the introduction. */
+    status: {
+      label: { en: "Currently enrolled", ko: "재학 중" },
+      school: { en: "Fashion Institute of Technology (FIT), SUNY Korea", ko: "Fashion Institute of Technology (FIT), SUNY Korea" },
+      program: { en: "Undergraduate — Fashion Business Management", ko: "패션경영 전공 학부생" }
+    },
+    caption: { en: "Juha Kim", ko: "김주하" }
   },
 
-  /* Three figures shown on the homepage. */
+  /* "Selected Highlights" on the homepage: three short editorial entries. */
   highlights: [
-    { value: "3.97", label: { en: "Cumulative GPA", ko: "누적 평점" } },
-    { value: "2×", label: { en: "Research Awards", ko: "리서치 어워드 수상" } },
-    { value: "6", label: { en: "Teams Led", ko: "이끄는 팀" } }
+    {
+      label: "home.profile.education",
+      title: { en: "Fashion Institute of Technology (FIT), SUNY Korea", ko: "Fashion Institute of Technology (FIT), SUNY Korea" },
+      lines: { en: ["Fashion Business Management", "GPA 3.97 / 4.00"], ko: ["패션경영 전공", "평점 3.97 / 4.00"] },
+      link: "#/about"
+    },
+    {
+      label: "home.profile.leadership",
+      title: { en: "President, Merchandising Society Club", ko: "Merchandising Society Club 회장" },
+      lines: { en: ["Cross-functional leadership and retail initiatives"], ko: ["부서 간 협업 총괄과 리테일 프로젝트 기획"] },
+      link: "#/experience"
+    },
+    {
+      label: "home.profile.recognition",
+      title: { en: "President's Award & Provost's Award", ko: "총장상 · 학사부총장상" },
+      lines: { en: ["SUNY Korea Research Challenge, 2025\u2060–\u20602026"], ko: ["SUNY Korea Research Challenge, 2025\u2060–\u20602026"] },
+      link: "#/recognition"
+    }
   ],
 
   /* Project ids (from data/projects.js) featured on the homepage, in order. */
@@ -67,8 +86,8 @@ window.PORTFOLIO.site = {
   education: [
     {
       school: { en: "Fashion Institute of Technology (FIT), SUNY Korea", ko: "Fashion Institute of Technology (FIT), SUNY Korea" },
-      degree: { en: "Associate in Applied Science — Fashion Business Management", ko: "응용학 준학사 (A.A.S.) — 패션비즈니스경영" },
-      period: { en: "September 2025 – Present", ko: "2025년 9월 – 현재" },
+      degree: { en: "Associate in Applied Science (A.A.S.) — Fashion Business Management", ko: "패션경영 전공 — 준학사 과정 (A.A.S.)" },
+      period: { en: "September 2025 – Present · Currently enrolled", ko: "2025년 9월 – 현재 · 재학 중" },
       detail: { en: "GPA 3.97 / 4.00", ko: "평점 3.97 / 4.00" }
     }
   ],
@@ -101,7 +120,7 @@ window.PORTFOLIO.site = {
 
   languages: [
     { name: { en: "Korean", ko: "한국어" }, level: { en: "Native", ko: "모국어" } },
-    { name: { en: "English", ko: "영어" }, level: { en: "Fluent", ko: "유창" } },
+    { name: { en: "English", ko: "영어" }, level: { en: "Fluent", ko: "능통" } },
     { name: { en: "Japanese", ko: "일본어" }, level: { en: "Intermediate", ko: "중급" } }
   ]
 };
