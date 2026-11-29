@@ -4,7 +4,8 @@
    Fields
    - id        URL slug → #/work/<id>. Lowercase, hyphenated, never change once shared.
    - title     Project name (plain string, same in both languages).
-   - year      Shown only when confirmed. Use null to hide.
+   - year      Shown only when confirmed. Use null to hide. A plain string ("2026") or
+               { en: "Spring 2026", ko: "2026년 봄학기" }.
    - filters   Any of: "business", "digital", "research", "creative".
    - category  Short label shown on cards.
    - status    What kind of project it is (prototype, academic, business…).
@@ -16,8 +17,11 @@
    - summary   One or two sentences for cards.
    - note      Optional disclaimer (e.g. not affiliated with a brand).
    - role      Short role line for the detail page's facts column.
-   - sections  Ordered list. key = overview | objective | role | approach | outcome | learning.
-               Each has `text` (paragraphs) and/or `list` (bullet points). Omit what you don't have.
+   - team      Optional team line (facts column), e.g. for team projects.
+   - sections  Ordered list. key = overview | objective | role | approach | methodology |
+               findings | prototype | timeline | outcome | learning | poster.
+               Each has `text` (paragraphs) and/or `list` (bullet points); `timeline`
+               [{ date, label }]; or `figure` (one image, e.g. a poster). Omit what you don't have.
    - gallery   Any number of images: [{ src, alt, caption, fit, position }]. Empty = no gallery.
                Photographs default to fit "cover"; use fit "contain" for documents.
                Every gallery image opens in a full-screen viewer.
@@ -33,44 +37,91 @@ window.PORTFOLIO.projects = [
     year: "2026",
     filters: ["research", "digital"],
     category: { en: "Research & Digital Product", ko: "리서치 · 디지털 프로덕트" },
-    status: { en: "Research prototype", ko: "연구 프로토타입" },
-    tone: "ink",
-    cover: null, // add images/reweft.jpg, then set: { src: "images/reweft.jpg", alt: { en: "...", ko: "..." } }
+    status: { en: "Team research project · Platform prototype", ko: "팀 연구 프로젝트 · 플랫폼 프로토타입" },
+    cover: { src: "images/web/reweft.jpg", fit: "contain",
+             alt: { en: "Reweft dashboard suggesting a 3-way fabric exchange between fictional companies", ko: "가상 기업 간 3자 원단 교환을 제안하는 Reweft 대시보드 화면" } },
     summary: {
-      en: "A B2B textile exchange prototype that applies kidney exchange mechanisms and multi-way matching to the circulation of deadstock fabric.",
-      ko: "신장 교환 메커니즘과 다자간 매칭을 재고 원단 순환에 적용한 B2B 텍스타일 교환 플랫폼 프로토타입."
+      en: "Team research that adapts kidney exchange mechanisms to textile deadstock markets, tested through computational simulation and translated into an interactive B2B platform prototype.",
+      ko: "신장 교환 메커니즘을 재고 원단 시장에 적용하고, 컴퓨터 시뮬레이션으로 검증한 뒤 인터랙티브 B2B 플랫폼 프로토타입으로 구현한 팀 연구 프로젝트."
     },
     note: {
-      en: "Reweft is a research prototype. It has not been launched as a commercial platform.",
-      ko: "Reweft는 연구 단계의 프로토타입으로, 상용 서비스로 출시되지 않았습니다."
+      en: "Reweft is a research prototype built on synthetic data and fictional companies. It is not a commercially launched service, and no real transactions take place.",
+      ko: "Reweft는 합성 데이터와 가상 기업으로 구성된 연구용 프로토타입입니다. 상용 서비스로 출시되지 않았으며, 실제 거래는 이루어지지 않습니다."
     },
-    role: null,
+    role: { en: "Team Lead", ko: "팀 리더" },
+    team: { en: "Juha Kim (Team Lead), Hanmin Noh", ko: "Juha Kim(팀 리더), Hanmin Noh" },
     sections: [
       { key: "overview", text: {
-        en: ["Reweft is a prototype for a B2B textile exchange platform. It borrows the kidney exchange mechanisms used in organ donation, together with multi-way matching, and applies them to a different problem: how deadstock fabric might circulate between firms.",
-             "In a conventional marketplace, a trade only happens when one party's surplus happens to match another party's need. Reweft explores whether exchanges that cannot be completed between two firms can be completed through a cycle that involves several."],
-        ko: ["Reweft는 B2B 텍스타일 교환 플랫폼의 프로토타입입니다. 장기 기증에서 활용되는 신장 교환(kidney exchange) 메커니즘과 다자간 매칭을 기업 간 재고 원단(deadstock) 순환이라는 전혀 다른 문제에 적용했습니다.",
-             "일반적인 거래 시장에서는 한 기업의 잉여 원단과 다른 기업의 수요가 우연히 맞아떨어질 때에만 거래가 성사됩니다. Reweft는 두 기업 사이에서는 이루어질 수 없는 교환을 여러 기업이 참여하는 사이클로 완성할 수 있는지를 탐구합니다."]
+        en: ["Firms hold surplus fabric that others could use, but a direct exchange only happens when two firms want each other's lots. Kidney exchange programs face a similar problem and solve it by linking incompatible pairs into loops.",
+             "This team research project asked whether the same idea could unlock textile deadstock. It proposes a preference-based, multi-way circular exchange framework — inspired by Roth, Sönmez and Ünver's work on kidney exchange (2004) — evaluates it through computational simulation, and demonstrates it in Reweft, an interactive B2B platform prototype."],
+        ko: ["기업들은 다른 기업이 활용할 수 있는 잉여 원단을 보유하고 있지만, 직접 교환은 두 기업이 서로의 원단을 원할 때에만 성사됩니다. 신장 교환(kidney exchange) 프로그램은 비슷한 문제를 서로 맞지 않는 기증자-환자 쌍을 하나의 순환 고리로 연결하는 방식으로 해결합니다.",
+             "이 팀 연구는 같은 원리로 재고 원단의 순환을 이끌어 낼 수 있는지를 탐구했습니다. Roth, Sönmez, Ünver의 신장 교환 연구(2004)에서 착안한 선호 기반 다자간 순환 교환 프레임워크를 제안하고, 컴퓨터 시뮬레이션으로 평가한 뒤, 인터랙티브 B2B 플랫폼 프로토타입인 Reweft로 구현했습니다."]
       } },
-      { key: "objective", text: {
-        en: "To explore an alternative approach to circular textile resource allocation — one built on matching what firms are willing to accept, rather than on finding a single buyer for each lot.",
-        ko: "각 원단 로트마다 한 명의 구매자를 찾는 방식이 아니라, 기업들이 수용할 수 있는 조건을 연결하는 방식으로 텍스타일 자원의 순환적 배분을 새롭게 접근해 보는 것이 목표였습니다."
+      { key: "role", text: {
+        en: "I served as Team Lead of the research team. The framework, simulations and prototype presented here are the work of the team.",
+        ko: "연구팀의 팀 리더를 맡았습니다. 이 페이지에 소개된 프레임워크, 시뮬레이션, 프로토타입은 팀 전체의 성과입니다."
       } },
-      { key: "approach", list: {
-        en: ["Adapted kidney exchange mechanisms and multi-way matching to textile deadstock exchange.",
-             "Evaluated the mechanism through computational simulations.",
-             "Translated the model into a B2B platform prototype."],
-        ko: ["신장 교환 메커니즘과 다자간 매칭을 재고 원단 교환에 맞게 재구성했습니다.",
-             "컴퓨터 시뮬레이션으로 메커니즘을 검증했습니다.",
-             "이 모델을 B2B 플랫폼 프로토타입으로 구현했습니다."]
+      { key: "objective", list: {
+        en: ["Identify feasible 2-way, 3-way and 4-way exchanges based on firms' material preferences.",
+             "Evaluate exchange outcomes under material preferences, economic constraints, logistics costs and failure risks.",
+             "Compare multi-way exchange with alternative market arrangements through computational simulation.",
+             "Demonstrate practical application through Reweft, an interactive B2B textile exchange prototype."],
+        ko: ["기업의 소재 선호를 바탕으로 성사 가능한 2자·3자·4자 교환을 찾아냅니다.",
+             "소재 선호, 경제적 제약, 물류비, 거래 실패 위험을 고려해 교환 결과를 평가합니다.",
+             "컴퓨터 시뮬레이션으로 다자간 교환과 다른 시장 방식을 비교합니다.",
+             "인터랙티브 B2B 원단 교환 프로토타입 Reweft를 통해 실제 적용 가능성을 보여 줍니다."]
+      } },
+      { key: "methodology", list: {
+        en: ["Modeled a synthetic market of 60 virtual firms, 12 fabric types and 5 Korean regions.",
+             "Searched for loops of firms in which every firm can use the lot it receives.",
+             "Kept only loops in which every firm gains (value received, minus value given up and shipping). Where one firm in a loop would lose, a credit settlement was tested.",
+             "Compared four ways of trading — a price market, 2-firm swaps, cycles of up to 3 or 4 firms, and cycles with credit — by lots moved and profit per firm, averaged over 40 random markets."],
+        ko: ["가상 기업 60곳, 원단 12종, 국내 5개 지역으로 구성된 합성 시장을 모델링했습니다.",
+             "모든 기업이 받는 원단을 활용할 수 있는 기업 간 순환 고리를 탐색했습니다.",
+             "모든 기업이 이익을 얻는 고리(받은 가치 − 내준 가치 − 운송비)만 남겼고, 고리 안에서 손해를 보는 기업이 생기는 경우에는 크레딧 정산 방식을 시험했습니다.",
+             "가격 기반 시장, 2자 맞교환, 최대 3자·4자 순환 교환, 크레딧을 결합한 순환 교환 등 네 가지 거래 방식을 거래된 원단 비율과 기업별 이익으로 비교했으며, 결과는 무작위 시장 40회의 평균입니다."]
+      } },
+      { key: "findings", list: {
+        en: ["Cycles unlocked trades that direct swaps could not: the share of surplus lots moved rose from 5.1% with 2-firm swaps to 8.7% with cycles of up to 3 firms and 10.3% with cycles of up to 4 firms.",
+             "With credit settlement, cycles of 3 firms moved 17.6% of surplus lots.",
+             "At four times the shipping cost, credit settlement kept 18.8% of lots moving, compared with 4.3% without credit.",
+             "A price market moved about 44% of lots when buyers could see every listing. When buyers could find only about 10–20% of listings, credit-based cycle exchange matched it — a complement to price markets rather than a replacement."],
+        ko: ["순환 교환은 직접 맞교환으로는 불가능했던 거래를 성사시켰습니다. 거래된 잉여 원단 비율은 2자 맞교환 5.1%에서 최대 3자 순환 8.7%, 최대 4자 순환 10.3%로 늘었습니다.",
+             "크레딧 정산을 결합한 3자 순환 교환에서는 잉여 원단의 17.6%가 거래되었습니다.",
+             "운송비가 4배일 때 크레딧 정산을 적용하면 원단의 18.8%가 계속 거래된 반면, 크레딧이 없을 때는 4.3%에 그쳤습니다.",
+             "구매자가 모든 매물을 볼 수 있을 때 가격 기반 시장은 원단의 약 44%를 거래했지만, 구매자가 찾을 수 있는 매물이 10–20% 수준일 때는 크레딧 기반 순환 교환이 비슷한 성과를 냈습니다. 즉, 가격 시장을 대체하기보다 보완하는 방식입니다."]
+      }, text: {
+        en: "All results come from synthetic data: costs and acceptance lists are assumptions, so the results show potential rather than real-market performance.",
+        ko: "모든 결과는 합성 데이터에서 나온 것으로, 비용과 수용 조건은 가정값입니다. 따라서 실제 시장 성과가 아닌 가능성을 보여 줍니다."
+      }, textAfter: true },
+      { key: "prototype", text: {
+        en: ["Reweft translates the framework into an interactive B2B textile exchange. Firms list surplus fabric, define their sourcing preferences, and see feasible 2-, 3- and 4-way exchanges, with the estimated gain and logistics cost for each participant before they approve a trade.",
+             "The demo runs on a sample network of 62 fictional firms in 21 countries with 415 textile lots. Nothing on the platform has been traded."],
+        ko: ["Reweft는 이 프레임워크를 인터랙티브 B2B 원단 교환 플랫폼으로 구현한 것입니다. 기업은 잉여 원단을 등록하고 소싱 선호를 설정한 뒤, 성사 가능한 2자·3자·4자 교환과 참여 기업별 예상 이익 및 물류비를 확인하고 거래를 승인할 수 있습니다.",
+             "데모는 21개국 가상 기업 62곳과 원단 415로트로 구성된 샘플 네트워크로 운영되며, 플랫폼에서 실제로 거래된 원단은 없습니다."]
       } },
       { key: "outcome", text: {
-        en: "Recognized with the President's Award at the SUNY Korea 2026 Research Challenge.",
-        ko: "SUNY Korea 2026 Research Challenge에서 총장상을 수상했습니다."
+        en: ["Recognized with the President's Award at the SUNY Korea 2026 Research Challenge.",
+             "As next steps, the research proposes testing with real acceptance lists and freight quotes, and piloting with textile suppliers through Reweft."],
+        ko: ["SUNY Korea 2026 Research Challenge에서 총장상을 수상했습니다.",
+             "후속 과제로 실제 수용 조건과 운송 견적을 활용한 검증, 그리고 Reweft를 통한 원단 공급업체 대상 파일럿을 제안했습니다."]
+      } },
+      { key: "poster", figure: {
+        src: "images/web/reweft-poster.jpg", fit: "contain", ratio: "1695 / 2400", size: "narrow",
+        alt: { en: "Research poster: Adapting Kidney Exchange Mechanisms to Textile Deadstock Markets", ko: "연구 포스터: 신장 교환 메커니즘의 재고 원단 시장 적용" },
+        caption: { en: "Research poster, SUNY Korea 2026 Research Challenge. Click to enlarge, or open the PDF below.", ko: "SUNY Korea 2026 Research Challenge 연구 포스터. 클릭하면 크게 볼 수 있으며, 아래에서 PDF로도 열 수 있습니다." }
       } }
     ],
-    gallery: [],
-    links: [],
+    gallery: [
+      { src: "images/web/reweft-01.jpg", fit: "contain", ratio: "1800 / 1287",
+        alt: { en: "Reweft Exchange Matches screen showing a recommended 3-way exchange", ko: "추천 3자 교환을 보여 주는 Reweft 교환 매칭 화면" },
+        caption: { en: "Exchange Matches: no direct swap was feasible, so the platform proposes a 3-way loop and shows each firm's estimated gain (fictional data).",
+                   ko: "교환 매칭 화면: 직접 맞교환이 불가능한 경우 3자 순환 교환을 제안하고, 기업별 예상 이익을 보여 줍니다(가상 데이터)." } }
+    ],
+    links: [
+      { label: { en: "Explore Platform", ko: "플랫폼 둘러보기" }, url: "https://asutaroa.github.io/reweft/" },
+      { label: { en: "View Research Poster", ko: "연구 포스터 보기" }, url: "pdf/reweft.pdf" }
+    ],
     award: "presidents-award-2026"
   },
 
@@ -81,54 +132,68 @@ window.PORTFOLIO.projects = [
     filters: ["business", "creative"],
     category: { en: "Retail & Business", ko: "리테일 · 비즈니스" },
     status: { en: "Campus retail initiative", ko: "캠퍼스 리테일 프로젝트" },
-    cover: null, // add images/style-shop.jpg
+    cover: { src: "images/web/style-shop.jpg", fit: "contain",
+             alt: { en: "The Style Shop Korea: store interior and SUNY Korea merchandise on display", ko: "The Style Shop Korea 매장 내부와 진열된 SUNY Korea 머천다이즈" } },
     summary: {
-      en: "The launch of a campus retail initiative at SUNY Korea, coordinated across product, merchandising and creative work.",
-      ko: "상품, 머천다이징, 크리에이티브 작업을 아우르며 진행한 SUNY Korea 캠퍼스 리테일 프로젝트의 런칭."
+      en: "The launch of SUNY Korea's campus retail initiative, from planning through its soft opening and official opening ceremony.",
+      ko: "기획 단계부터 가오픈, 공식 오픈 행사까지 이어진 SUNY Korea 캠퍼스 리테일 프로젝트의 런칭."
     },
     note: null,
-    role: { en: "Student Coordinator", ko: "학생 코디네이터" },
+    role: { en: "Student Coordinator (July – September 2026)", ko: "학생 코디네이터 (2026년 7월 – 9월)" },
     sections: [
       { key: "overview", text: {
-        en: "The Style Shop Korea is a campus retail initiative at SUNY Korea. As Student Coordinator from July to September 2026, I worked across the teams responsible for taking the shop from planning to its opening.",
-        ko: "The Style Shop Korea는 SUNY Korea의 캠퍼스 리테일 프로젝트입니다. 2026년 7월부터 9월까지 학생 코디네이터로서, 매장을 기획 단계에서 오픈까지 이끈 여러 팀 사이의 업무를 조율했습니다."
+        en: "The Style Shop Korea is a campus retail initiative at SUNY Korea, offering apparel, accessories and merchandise. The store was prepared and launched by a cross-functional project team; I joined as Student Coordinator from July to September 2026.",
+        ko: "The Style Shop Korea는 의류, 액세서리, 머천다이즈를 판매하는 SUNY Korea의 캠퍼스 리테일 프로젝트입니다. 여러 팀이 함께 매장을 준비하고 런칭했으며, 저는 2026년 7월부터 9월까지 학생 코디네이터로 참여했습니다."
       } },
       { key: "role", list: {
-        en: ["Coordinated cross-functional teams through the launch.",
-             "Managed the project timeline, weekly deliverables and team communication.",
-             "Contributed to merchandising and product development.",
-             "Contributed to creative direction and the opening presentation."],
-        ko: ["런칭 기간 동안 여러 기능 팀 간의 협업을 조율했습니다.",
-             "프로젝트 일정과 주간 산출물, 팀 커뮤니케이션을 관리했습니다.",
-             "머천다이징과 상품 개발에 참여했습니다.",
-             "크리에이티브 디렉션과 오프닝 프레젠테이션 준비에 참여했습니다."]
+        en: ["Coordinated work across the cross-functional teams.",
+             "Managed the project timeline and deliverables.",
+             "Contributed to merchandise planning and product development.",
+             "Supported preparation for the store launch.",
+             "Contributed to the opening presentation."],
+        ko: ["여러 팀 간의 업무를 조율했습니다.",
+             "프로젝트 일정과 산출물을 관리했습니다.",
+             "머천다이즈 기획과 상품 개발에 참여했습니다.",
+             "매장 오픈 준비를 지원했습니다.",
+             "오픈 프레젠테이션 준비에 참여했습니다."]
+      } },
+      { key: "timeline", timeline: [
+        { date: { en: "July 2026", ko: "2026년 7월" }, label: { en: "Joined the project as Student Coordinator", ko: "학생 코디네이터로 프로젝트 합류" } },
+        { date: { en: "August 25, 2026", ko: "2026년 8월 25일" }, label: { en: "Soft opening", ko: "가오픈" } },
+        { date: { en: "September 14, 2026", ko: "2026년 9월 14일" }, label: { en: "Official opening ceremony", ko: "공식 오픈 행사" } }
+      ] },
+      { key: "outcome", text: {
+        en: "The Style Shop Korea opened for its soft launch on August 25, 2026, followed by its official opening ceremony on September 14, 2026.",
+        ko: "The Style Shop Korea는 2026년 8월 25일 가오픈에 이어, 2026년 9월 14일 공식 오픈 행사를 열었습니다."
       } }
     ],
-    gallery: [], // e.g. { src: "images/style-shop-opening-01.jpg", alt: {...}, caption: {...} }
-    links: []
+    gallery: [],
+    links: [
+      { label: { en: "Official Instagram", ko: "공식 인스타그램" }, url: "https://www.instagram.com/thestyleshopkorea" }
+    ]
   },
 
   {
     id: "chanel-digital",
     title: "Chanel Digital Experience",
-    year: null,
+    year: { en: "Spring 2026", ko: "2026년 봄학기" },
     filters: ["digital", "creative"],
     category: { en: "Brand Experience & Web", ko: "브랜드 경험 · 웹" },
-    status: { en: "Independent academic project", ko: "개인 학업 프로젝트" },
+    status: { en: "Academic project", ko: "학업 프로젝트" },
     cover: { src: "images/web/chanel-digital.jpg", fit: "contain", alt: { en: "Homepage of the Chanel Spring 2027 concept website", ko: "샤넬 Spring 2027 컨셉 웹사이트 메인 화면" } },
     summary: {
       en: "A concept website that presents an imagined Chanel Spring 2027 collection as one connected digital experience.",
       ko: "가상의 샤넬 Spring 2027 컬렉션을 하나의 디지털 경험으로 구성한 컨셉 웹사이트."
     },
     note: {
-      en: "An independent academic project completed at FIT SUNY Korea. It is not affiliated with, sponsored by, or endorsed by CHANEL.",
-      ko: "FIT SUNY Korea에서 진행한 개인 학업 프로젝트로, CHANEL과 제휴하거나 후원·승인을 받은 프로젝트가 아닙니다."
+      en: "An academic project completed at FIT SUNY Korea. It is not affiliated with, sponsored by, or endorsed by CHANEL.",
+      ko: "FIT SUNY Korea에서 진행한 학업 프로젝트로, CHANEL과 제휴하거나 후원·승인을 받은 프로젝트가 아닙니다."
     },
     role: { en: "Concept, research, content and site structure", ko: "컨셉 · 리서치 · 콘텐츠 · 사이트 구조" },
     sections: [
       { key: "overview", text: {
-        en: "Starting from a conceptual Spring 2027 collection for Chanel, I built a website that brings the brand story, product line-up, supply-chain transparency and customer journey together in a single digital experience.",
-        ko: "샤넬의 Spring 2027 컬렉션 컨셉을 바탕으로, 브랜드 스토리와 제품 구성, 공급망 투명성, 고객 여정을 하나의 디지털 경험으로 엮은 웹사이트를 제작했습니다."
+        en: "The project starts from a conceptual Spring 2027 collection for Chanel and presents it as a website that brings the brand story, product line-up, supply-chain transparency and customer journey together in a single digital experience.",
+        ko: "샤넬의 Spring 2027 컬렉션 컨셉을 바탕으로, 브랜드 스토리와 제품 구성, 공급망 투명성, 고객 여정을 하나의 디지털 경험으로 엮은 웹사이트 프로젝트입니다."
       } },
       { key: "role", list: {
         en: ["Collection concept development", "Traceability research", "Content structure", "Website architecture"],
@@ -170,7 +235,7 @@ window.PORTFOLIO.projects = [
       } },
       { key: "outcome", text: {
         en: "A working web prototype built in Bubble. The project received the Provost's Award at the SUNY Korea 2025 Research Challenge.",
-        ko: "Bubble로 작동하는 웹 프로토타입을 구현했으며, SUNY Korea 2025 Research Challenge에서 학사부총장상(Provost's Award)을 수상했습니다."
+        ko: "Bubble로 작동하는 웹 프로토타입을 구현했으며, SUNY Korea 2025 Research Challenge에서 교무처장상(Provost's Award)을 수상했습니다."
       } },
       { key: "learning", text: {
         en: "Sustainability resonates more when it is designed as something people can act on, rather than delivered as information alone.",
@@ -192,8 +257,8 @@ window.PORTFOLIO.projects = [
     filters: ["business", "creative"],
     category: { en: "Entrepreneurship & Retail", ko: "창업 · 리테일" },
     status: { en: "Independent business", ko: "개인 사업" },
-    tone: "sand",
-    cover: null, // add images/shugong-vintage.jpg
+    cover: { src: "images/web/shugong-vintage.jpg", fit: "contain",
+             alt: { en: "Shugong Vintage product listings on the Bunjang marketplace", ko: "번개장터에 등록된 Shugong Vintage 상품 목록" } },
     summary: {
       en: "An independent vintage fashion business, run from March 2023 to August 2025, built on pieces sourced from Japan.",
       ko: "일본에서 직접 소싱한 상품으로 2023년 3월부터 2025년 8월까지 운영한 빈티지 패션 사업."
@@ -202,8 +267,8 @@ window.PORTFOLIO.projects = [
     role: { en: "Founder & Director", ko: "창업자 · 대표" },
     sections: [
       { key: "overview", text: {
-        en: "Shugong Vintage was an independent vintage fashion business that I founded and ran from March 2023 to August 2025. I sourced selected pieces from Japan and handled every part of the business, from curation to the customer conversation.",
-        ko: "Shugong Vintage는 2023년 3월부터 2025년 8월까지 직접 창업해 운영한 빈티지 패션 사업입니다. 일본에서 상품을 직접 선별해 들여왔고, 큐레이션부터 고객 응대까지 사업의 전 과정을 맡았습니다."
+        en: "Shugong Vintage was an independent vintage fashion business that I founded and ran from March 2023 to August 2025. I sourced selected pieces from Japan and handled every part of the business, from curation and listing to the customer conversation. Pieces were sold online, including through the shop's Bunjang (번개장터) storefront.",
+        ko: "Shugong Vintage는 2023년 3월부터 2025년 8월까지 직접 창업해 운영한 빈티지 패션 사업입니다. 일본에서 상품을 직접 선별해 들여왔고, 큐레이션과 상품 등록부터 고객 응대까지 사업의 전 과정을 맡았습니다. 상품은 번개장터 상점 등 온라인을 통해 판매했습니다."
       } },
       { key: "role", list: {
         en: ["Product sourcing from Japan", "Assortment planning and curation", "Pricing and inventory management",
@@ -216,7 +281,11 @@ window.PORTFOLIO.projects = [
         ko: "사업을 운영하며 상품 선택, 고객 행동, 브랜드 정체성이 비즈니스를 어떻게 만들어 가는지 직접 경험했고, 이것이 패션에 대한 관심의 출발점이 되었습니다."
       } }
     ],
-    gallery: [],
+    gallery: [
+      { src: "images/web/shugong-vintage-01.jpg", fit: "contain", ratio: "1600 / 2400", size: "narrow",
+        alt: { en: "Collage of buyer reviews and messages from the Shugong Vintage storefront", ko: "Shugong Vintage 상점의 구매 후기와 메시지 모음" },
+        caption: { en: "Buyer reviews and messages from the shop's Bunjang storefront.", ko: "번개장터 상점에 남겨진 구매 후기와 메시지." } }
+    ],
     links: []
   },
 
@@ -257,18 +326,18 @@ window.PORTFOLIO.projects = [
   {
     id: "bbw-korea",
     title: "Bath & Body Works Korea",
-    year: null,
+    year: { en: "Spring 2026", ko: "2026년 봄학기" },
     filters: ["business"],
     category: { en: "Market Entry Strategy", ko: "시장 진출 전략" },
-    status: { en: "Conceptual project", ko: "컨셉 프로젝트" },
+    status: { en: "Brand strategy project · Academic", ko: "브랜드 전략 프로젝트 · 학업 과제" },
     cover: { src: "images/web/bbw-korea.jpg", fit: "contain", alt: { en: "Seoul, Scented — campaign visual for the Bath & Body Works Korea proposal", ko: "Seoul, Scented — Bath & Body Works Korea 제안 캠페인 비주얼" } },
     summary: {
       en: "A localization strategy for bringing Bath & Body Works to Korea, grounded in local consumer insight.",
       ko: "한국 소비자 인사이트를 바탕으로 Bath & Body Works의 한국 시장 진출 전략을 제안한 프로젝트."
     },
     note: {
-      en: "An independent conceptual project. It is not affiliated with, sponsored by, or endorsed by Bath & Body Works.",
-      ko: "개인 컨셉 프로젝트로, Bath & Body Works와 제휴하거나 후원·승인을 받은 프로젝트가 아닙니다."
+      en: "A conceptual academic project. It is not affiliated with, sponsored by, or endorsed by Bath & Body Works.",
+      ko: "학업 과제로 진행한 컨셉 프로젝트로, Bath & Body Works와 제휴하거나 후원·승인을 받은 프로젝트가 아닙니다."
     },
     role: { en: "Research, strategy, marketing concepts", ko: "리서치 · 전략 · 마케팅 기획" },
     sections: [
@@ -297,7 +366,7 @@ window.PORTFOLIO.projects = [
     year: "2026",
     filters: ["digital", "business"],
     category: { en: "Fashion Tech & Service Planning", ko: "패션테크 · 서비스 기획" },
-    status: { en: "Conceptual project", ko: "컨셉 프로젝트" },
+    status: { en: "Digital product concept", ko: "디지털 프로덕트 컨셉" },
     cover: { src: "images/web/closetsync.jpg", fit: "contain", alt: { en: "Lean Canvas for ClosetSync, an AI digital wardrobe and smart mirror", ko: "AI 디지털 옷장 · 스마트 미러 ClosetSync의 린 캔버스" } },
     summary: {
       en: "A fashion-tech service concept that connects personal wardrobe data through a smart mirror.",
@@ -328,10 +397,10 @@ window.PORTFOLIO.projects = [
   {
     id: "ctrl-ugly",
     title: "CTRL + UGLY",
-    year: null,
+    year: { en: "Spring 2026", ko: "2026년 봄학기" },
     filters: ["creative"],
     category: { en: "Creative Direction & Fashion Film", ko: "크리에이티브 디렉션 · 패션 필름" },
-    status: { en: "Creative project", ko: "크리에이티브 프로젝트" },
+    status: { en: "Academic creative project", ko: "크리에이티브 학업 프로젝트" },
     cover: { src: "images/web/ctrl-ugly.jpg", fit: "cover", position: "50% 40%", alt: { en: "Still from the CTRL + UGLY fashion film", ko: "CTRL + UGLY 패션 필름의 한 장면" } },
     summary: {
       en: "A fashion film, magazine and presentation exploring digital identity and standards of beauty.",

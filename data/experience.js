@@ -8,6 +8,7 @@
    - points          Bullet points of responsibilities.
    - teams           Optional list of team names, drawn as an organizational chart.
    - ongoing         Optional note about work still in progress.
+   - links           Optional [{ label, url }] external links (e.g. Instagram).
    - project         Optional project id (data/projects.js) to link to.
    - images          Optional [{ src, alt, caption }] — authentic photographs only.
    ========================================================================== */
@@ -43,8 +44,15 @@ window.PORTFOLIO.experience = [
       en: "In development — FIT 10th Anniversary and SUNY Korea merchandise collections, targeting Spring 2027.",
       ko: "개발 진행 중 — FIT 10주년 기념 컬렉션과 SUNY Korea 머천다이즈 컬렉션 (2027년 봄 출시 목표)"
     },
+    links: [
+      { label: { en: "Official Instagram", ko: "공식 인스타그램" }, url: "https://www.instagram.com/merchandisingsocietyclub/" }
+    ],
     project: null,
-    images: [] // add images/msc.jpg here when available
+    images: [
+      { src: "images/web/msc-01.jpg", ratio: "4 / 3",
+        alt: { en: "Juha Kim during a Merchandising Society Club activity, with garment samples in the background", ko: "Merchandising Society Club 활동 중인 김주하, 뒤로 의류 샘플이 보이는 모습" },
+        caption: { en: "Merchandising Society Club activity.", ko: "Merchandising Society Club 활동 모습." } }
+    ]
   },
   {
     id: "style-shop-coordinator",
@@ -59,12 +67,17 @@ window.PORTFOLIO.experience = [
     },
     points: {
       en: ["Coordinated cross-functional teams for the launch of a campus retail initiative.",
-           "Managed project timelines, weekly deliverables, and team communication.",
-           "Contributed to product development, merchandising, creative direction, and the opening presentation."],
+           "Managed the project timeline and deliverables.",
+           "Contributed to merchandise planning, product development, store launch preparation and the opening presentation.",
+           "The store held its soft opening on August 25, 2026, and its official opening ceremony on September 14, 2026."],
       ko: ["캠퍼스 리테일 프로젝트 런칭을 위해 여러 팀 간의 협업을 조율했습니다.",
-           "프로젝트 일정과 주간 산출물, 팀 커뮤니케이션을 관리했습니다.",
-           "상품 개발, 머천다이징, 크리에이티브 디렉션, 오프닝 프레젠테이션에 참여했습니다."]
+           "프로젝트 일정과 산출물을 관리했습니다.",
+           "머천다이즈 기획, 상품 개발, 매장 오픈 준비, 오픈 프레젠테이션에 참여했습니다.",
+           "매장은 2026년 8월 25일 가오픈 후, 9월 14일 공식 오픈 행사를 열었습니다."]
     },
+    links: [
+      { label: { en: "Official Instagram", ko: "공식 인스타그램" }, url: "https://www.instagram.com/thestyleshopkorea" }
+    ],
     project: "style-shop",
     images: []
   },

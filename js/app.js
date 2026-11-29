@@ -96,7 +96,7 @@
       '<div class="type-cover" aria-hidden="' + (hasImg ? "true" : "false") + '">' +
         '<span class="type-cover__meta">' + esc(t(p.status)) + '</span>' +
         '<span class="type-cover__title">' + esc(p.title) + '</span>' +
-        '<span class="type-cover__meta type-cover__meta--end">' + esc(p.year || "") + '</span>' +
+        '<span class="type-cover__meta type-cover__meta--end">' + esc(t(p.year)) + '</span>' +
       '</div>' +
       (hasImg ? image(p.cover.src, p.cover.alt, { eager: opts.eager, position: p.cover.position }) : "") +
     '</div>';
@@ -110,9 +110,9 @@
     return '<div class="figures ' + (cls || "") + (list.length === 1 ? " figures--single" : "") + '" data-gallery>' +
       list.map(function (g, i) {
         var contain = g.fit === "contain";
-        return '<figure class="figure" data-media>' +
+        return '<figure class="figure' + (g.size === "narrow" ? " figure--narrow" : "") + '" data-media>' +
           '<button type="button" class="figure__open" data-index="' + i + '" data-src="' + esc(g.src) + '" data-caption="' + esc(t(g.caption)) + '" data-alt="' + esc(t(g.alt)) + '">' +
-            '<span class="media media--photo' + (contain ? " media--contain" : "") + '">' + image(g.src, g.alt, { position: g.position }) + "</span>" +
+            '<span class="media media--photo' + (contain ? " media--contain" : "") + '"' + (g.ratio ? ' style="aspect-ratio:' + esc(g.ratio) + '"' : "") + ">" + image(g.src, g.alt, { position: g.position }) + "</span>" +
             '<span class="visually-hidden">' + esc(u("gallery.open")) + "</span>" +
           "</button>" +
           (g.caption ? '<figcaption class="caption">' + esc(t(g.caption)) + "</figcaption>" : "") +
@@ -178,7 +178,7 @@
         '<a class="feature__link" href="#/work/' + esc(p.id) + '">' +
           cover(p, { ratio: ["wide", "tall", "card", "wide"][i % 4] }) +
           '<div class="feature__text">' +
-            '<p class="meta-row"><span class="num">' + pad(i + 1) + '</span><span>' + esc(t(p.category)) + "</span>" + (p.year ? "<span>" + esc(p.year) + "</span>" : "") + "</p>" +
+            '<p class="meta-row"><span class="num">' + pad(i + 1) + '</span><span>' + esc(t(p.category)) + "</span>" + (p.year ? "<span>" + esc(t(p.year)) + "</span>" : "") + "</p>" +
             '<h3 class="feature__title display">' + esc(p.title) + "</h3>" +
             '<p class="feature__summary">' + esc(t(p.summary)) + "</p>" +
             '<span class="text-link">' + esc(u("cta.viewProject")) + ARROW + "</span>" +
@@ -240,7 +240,7 @@
     return '<article class="work-item" data-reveal>' +
       '<a class="work-item__link" href="#/work/' + esc(p.id) + '">' +
         cover(p, { ratio: "card" }) +
-        '<p class="meta-row"><span class="num">' + pad(n) + "</span><span>" + esc(t(p.category)) + "</span>" + (p.year ? "<span>" + esc(p.year) + "</span>" : "") + "</p>" +
+        '<p class="meta-row"><span class="num">' + pad(n) + "</span><span>" + esc(t(p.category)) + "</span>" + (p.year ? "<span>" + esc(t(p.year)) + "</span>" : "") + "</p>" +
         '<h3 class="work-item__title display">' + esc(p.title) + "</h3>" +
         '<p class="work-item__summary">' + esc(t(p.summary)) + "</p>" +
         '<span class="text-link">' + esc(u("cta.viewProject")) + ARROW + "</span>" +
@@ -260,7 +260,7 @@
           cover(f, { ratio: "wide" }) +
           '<div class="work-feature__text">' +
             '<p class="eyebrow">' + esc(u("work.featured")) + "</p>" +
-            '<p class="meta-row"><span class="num">01</span><span>' + esc(t(f.category)) + "</span>" + (f.year ? "<span>" + esc(f.year) + "</span>" : "") + "</p>" +
+            '<p class="meta-row"><span class="num">01</span><span>' + esc(t(f.category)) + "</span>" + (f.year ? "<span>" + esc(t(f.year)) + "</span>" : "") + "</p>" +
             '<h2 class="work-feature__title display">' + esc(f.title) + "</h2>" +
             '<p class="work-feature__summary">' + esc(t(f.summary)) + "</p>" +
             '<p class="status">' + esc(t(f.status)) + "</p>" +
@@ -297,9 +297,14 @@
   function section(key, s, n) {
     var paras = s.text ? asList(s.text).map(function (x) { return "<p>" + esc(x) + "</p>"; }).join("") : "";
     var list = s.list ? '<ul class="bullets">' + asList(s.list).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" : "";
+    var timeline = s.timeline ? '<ol class="timeline">' + s.timeline.map(function (m) {
+      return '<li class="timeline__item"><span class="timeline__date">' + esc(t(m.date)) + '</span><span class="timeline__label">' + esc(t(m.label)) + "</span></li>";
+    }).join("") + "</ol>" : "";
+    var figure = s.figure ? figures([s.figure], "section-figure") : "";
+    var body = s.textAfter ? list + '<div class="note-after">' + paras + "</div>" : paras + list;
     return '<section class="detail-section" data-reveal>' +
       '<h2 class="detail-section__label"><span class="num">' + pad(n) + "</span>" + esc(u("project." + key)) + "</h2>" +
-      '<div class="detail-section__body prose">' + paras + list + "</div>" +
+      '<div class="detail-section__body prose">' + body + timeline + figure + "</div>" +
     "</section>";
   }
 
@@ -314,8 +319,9 @@
     var facts = [
       ["project.facts.type", t(p.status)],
       ["project.facts.category", t(p.category)],
-      ["project.facts.year", p.year],
-      ["project.facts.role", t(p.role)]
+      ["project.facts.year", t(p.year)],
+      ["project.facts.role", t(p.role)],
+      ["project.facts.team", t(p.team)]
     ].filter(function (f) { return f[1]; }).map(function (f) {
       return "<div><dt>" + esc(u(f[0])) + "</dt><dd>" + esc(f[1]) + "</dd></div>";
     }).join("");
@@ -349,7 +355,7 @@
     return '<article class="page page--project">' +
       '<header class="detail-head container">' +
         '<a class="back-link" href="#/work">' + ARROW_BACK + esc(u("cta.backToWork")) + "</a>" +
-        '<p class="meta-row" data-reveal><span>' + esc(t(p.category)) + "</span>" + (p.year ? "<span>" + esc(p.year) + "</span>" : "") + "</p>" +
+        '<p class="meta-row" data-reveal><span>' + esc(t(p.category)) + "</span>" + (p.year ? "<span>" + esc(t(p.year)) + "</span>" : "") + "</p>" +
         '<h1 class="detail-title display" data-reveal>' + esc(p.title) + "</h1>" +
         '<div class="detail-intro" data-reveal>' +
           '<p class="detail-summary">' + esc(t(p.summary)) + "</p>" +
@@ -403,7 +409,12 @@
           teams +
           (x.ongoing ? '<p class="ongoing"><span class="ongoing__tag">' + esc(u("exp.ongoing")) + "</span>" + esc(t(x.ongoing)) + "</p>" : "") +
           imgs +
-          (proj ? '<a class="text-link" href="#/work/' + esc(proj.id) + '">' + esc(u("cta.relatedProject")) + ": " + esc(proj.title) + ARROW + "</a>" : "") +
+          '<div class="exp__links">' +
+            (x.links || []).map(function (l) {
+              return '<a class="text-link" href="' + esc(l.url) + '"' + linkAttrs(l.url) + ">" + esc(t(l.label)) + ARROW_OUT + newTabHint(l.url) + "</a>";
+            }).join("") +
+            (proj ? '<a class="text-link" href="#/work/' + esc(proj.id) + '">' + esc(u("cta.relatedProject")) + ": " + esc(proj.title) + ARROW + "</a>" : "") +
+          "</div>" +
         "</div>" +
       "</article>";
     }).join("");
@@ -424,6 +435,7 @@
             (awardAlt(a) ? '<span class="award__alt" lang="en">' + esc(awardAlt(a)) + "</span>" : "") + "</h3>" +
           '<p class="award__event">' + esc(t(a.event)) + "</p>" +
           '<p class="award__date">' + esc(t(a.date)) + "</p>" +
+          (a.kind ? '<p class="award__kind">' + esc(t(a.kind)) + "</p>" : "") +
         "</div>" +
         '<div class="award__body">' +
           "<p>" + esc(t(a.description)) + "</p>" +

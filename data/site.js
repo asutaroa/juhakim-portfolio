@@ -30,13 +30,13 @@ window.PORTFOLIO.site = {
     title: { en: ["Fashion.", "Business.", "Innovation."], ko: ["Fashion.", "Business.", "Innovation."] },
     intro: {
       en: "Fashion Business Management student at FIT SUNY Korea, exploring the intersection of fashion, business, research, and technology.",
-      ko: "FIT SUNY Korea에서 패션경영을 전공하며, 패션과 비즈니스, 리서치, 기술이 만나는 지점을 탐구하고 있습니다."
+      ko: "FIT SUNY Korea 패션경영학과에 재학 중이며, 패션과 비즈니스, 리서치, 기술이 만나는 지점을 탐구하고 있습니다."
     },
     /* Current academic status, shown under the introduction. */
     status: {
       label: { en: "Currently enrolled", ko: "재학 중" },
       school: { en: "Fashion Institute of Technology (FIT), SUNY Korea", ko: "Fashion Institute of Technology (FIT), SUNY Korea" },
-      program: { en: "Undergraduate — Fashion Business Management", ko: "패션경영 전공 학부생" }
+      program: { en: "Fashion Business Management (A.A.S.) — expected June 2027", ko: "패션경영학과 · 2027년 6월 졸업 예정" }
     },
     caption: { en: "Juha Kim", ko: "김주하" }
   },
@@ -46,7 +46,7 @@ window.PORTFOLIO.site = {
     {
       label: "home.profile.education",
       title: { en: "Fashion Institute of Technology (FIT), SUNY Korea", ko: "Fashion Institute of Technology (FIT), SUNY Korea" },
-      lines: { en: ["Fashion Business Management", "GPA 3.97 / 4.00"], ko: ["패션경영 전공", "평점 3.97 / 4.00"] },
+      lines: { en: ["Fashion Business Management · Expected June 2027", "GPA 3.97 / 4.00"], ko: ["패션경영학과 · 2027년 6월 졸업 예정", "누적 평점 3.97 / 4.00"] },
       link: "#/about"
     },
     {
@@ -57,7 +57,7 @@ window.PORTFOLIO.site = {
     },
     {
       label: "home.profile.recognition",
-      title: { en: "President's Award & Provost's Award", ko: "총장상 · 학사부총장상" },
+      title: { en: "President's Award & Provost's Award", ko: "총장상 · 교무처장상" },
       lines: { en: ["SUNY Korea Research Challenge, 2025\u2060–\u20602026"], ko: ["SUNY Korea Research Challenge, 2025\u2060–\u20602026"] },
       link: "#/recognition"
     }
@@ -86,9 +86,9 @@ window.PORTFOLIO.site = {
   education: [
     {
       school: { en: "Fashion Institute of Technology (FIT), SUNY Korea", ko: "Fashion Institute of Technology (FIT), SUNY Korea" },
-      degree: { en: "Associate in Applied Science (A.A.S.) — Fashion Business Management", ko: "패션경영 전공 — 준학사 과정 (A.A.S.)" },
-      period: { en: "September 2025 – Present · Currently enrolled", ko: "2025년 9월 – 현재 · 재학 중" },
-      detail: { en: "GPA 3.97 / 4.00", ko: "평점 3.97 / 4.00" }
+      degree: { en: "Associate in Applied Science (A.A.S.) — Fashion Business Management", ko: "패션경영학과 — 응용과학 준학사(A.A.S.) 과정" },
+      period: { en: "September 2025 – June 2027 (expected) · Currently enrolled", ko: "2025년 9월 입학 · 2027년 6월 졸업 예정 · 재학 중" },
+      detail: { en: "Cumulative GPA 3.97 / 4.00", ko: "누적 평점 3.97 / 4.00" }
     }
   ],
 

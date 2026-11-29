@@ -37,6 +37,8 @@ window.PORTFOLIO.ui = {
     "project.overview": "Overview", "project.objective": "Objective", "project.role": "My role",
     "project.approach": "Approach", "project.outcome": "Outcome", "project.learning": "What I learned",
     "project.gallery": "Gallery", "project.links": "Links & materials",
+    "project.methodology": "Methodology", "project.findings": "Simulation findings", "project.prototype": "Platform prototype",
+    "project.timeline": "Timeline", "project.poster": "Research poster", "project.facts.team": "Team",
     "project.facts.type": "Type", "project.facts.category": "Category", "project.facts.year": "Year",
     "project.facts.role": "Role", "project.award": "Recognition",
     "project.notFound": "This project could not be found.",
@@ -45,7 +47,7 @@ window.PORTFOLIO.ui = {
     "exp.title": "Experience",
     "exp.intro": "Leading teams, launching retail projects and running my own business — work where I was responsible for the outcome.",
     "exp.type.leadership": "Leadership", "exp.type.professional": "Professional", "exp.type.entrepreneurial": "Entrepreneurship",
-    "exp.teams": "Organization", "exp.ongoing": "Ongoing",
+    "exp.teams": "Organization", "exp.ongoing": "Ongoing", "exp.links": "Links",
 
     "rec.eyebrow": "Awards & scholarships",
     "rec.title": "Recognition",
@@ -71,8 +73,8 @@ window.PORTFOLIO.ui = {
   },
 
   ko: {
-    "meta.title": "김주하 — FIT SUNY Korea 패션경영 전공",
-    "meta.description": "FIT SUNY Korea에서 패션경영을 전공하는 김주하의 포트폴리오입니다. 패션, 비즈니스, 리서치, 기술을 아우르는 작업을 소개합니다.",
+    "meta.title": "김주하 — FIT SUNY Korea 패션경영학과",
+    "meta.description": "FIT SUNY Korea 패션경영학과에 재학 중인 김주하의 포트폴리오입니다. 패션, 비즈니스, 리서치, 기술을 아우르는 작업을 소개합니다.",
 
     "nav.home": "홈", "nav.work": "프로젝트", "nav.experience": "경험", "nav.recognition": "수상",
     "nav.about": "소개", "nav.contact": "연락처", "nav.cv": "CV",
@@ -102,6 +104,8 @@ window.PORTFOLIO.ui = {
     "project.overview": "개요", "project.objective": "목표", "project.role": "담당 역할",
     "project.approach": "진행 방식", "project.outcome": "성과", "project.learning": "배운 점",
     "project.gallery": "이미지", "project.links": "관련 자료",
+    "project.methodology": "연구 방법", "project.findings": "시뮬레이션 결과", "project.prototype": "플랫폼 프로토타입",
+    "project.timeline": "진행 일정", "project.poster": "연구 포스터", "project.facts.team": "팀",
     "project.facts.type": "유형", "project.facts.category": "분야", "project.facts.year": "연도",
     "project.facts.role": "담당", "project.award": "수상",
     "project.notFound": "프로젝트를 찾을 수 없습니다.",
@@ -110,13 +114,13 @@ window.PORTFOLIO.ui = {
     "exp.title": "경험",
     "exp.intro": "조직을 이끌고, 리테일 프로젝트를 런칭하고, 직접 사업을 운영하며 결과까지 책임졌던 경험입니다.",
     "exp.type.leadership": "리더십", "exp.type.professional": "실무", "exp.type.entrepreneurial": "창업",
-    "exp.teams": "조직 구성", "exp.ongoing": "진행 중",
+    "exp.teams": "조직 구성", "exp.ongoing": "진행 중", "exp.links": "링크",
 
     "rec.eyebrow": "수상 · 장학",
     "rec.title": "수상 및 장학",
     "rec.intro": "연구와 디자인 분야의 수상 내역, 그리고 학업 성과로 받은 장학금입니다.",
     "rec.awards": "수상", "rec.scholarships": "장학", "rec.academic": "학업 성적",
-    "rec.gpa": "누적 평점 — FIT SUNY Korea 패션경영 전공",
+    "rec.gpa": "누적 평점 — FIT SUNY Korea 패션경영학과",
 
     "about.title": "소개", "about.eyebrow": "자기소개",
     "about.education": "학력", "about.skills": "역량", "about.tools": "활용 도구", "about.languages": "언어",
