@@ -90,15 +90,22 @@
   function cover(p, opts) {
     opts = opts || {};
     var tone = p.tone || "stone";
-    var hasImg = p.cover && p.cover.src;
-    var fit = hasImg && p.cover.fit === "contain" ? " media--contain" : "";
-    return '<div class="media media--' + (opts.ratio || "card") + fit + ' tone-' + esc(tone) + (hasImg ? "" : " is-typographic") + '" data-media>' +
+    var c = p.cover || {};
+    var hasImg = !!c.src;
+    var detail = opts.ratio === "detail";
+    // Cards: a project may fill the card (cardFit) even if its document is otherwise
+    // shown whole. Project page: the frame takes the image's own proportions.
+    var fit = detail ? "contain" : (c.cardFit || c.fit || "cover");
+    var position = detail ? null : (c.cardPosition || c.position);
+    var style = detail && hasImg && c.ratio ? ' style="aspect-ratio:' + esc(c.ratio) + '"' : "";
+    return '<div class="media media--' + (opts.ratio || "card") + (hasImg && fit === "contain" ? " media--contain" : "") +
+      (detail && hasImg && c.ratio ? " media--natural" : "") + ' tone-' + esc(tone) + (hasImg ? "" : " is-typographic") + '" data-media' + style + ">" +
       '<div class="type-cover" aria-hidden="' + (hasImg ? "true" : "false") + '">' +
         '<span class="type-cover__meta">' + esc(t(p.status)) + '</span>' +
         '<span class="type-cover__title">' + esc(p.title) + '</span>' +
         '<span class="type-cover__meta type-cover__meta--end">' + esc(t(p.year)) + '</span>' +
       '</div>' +
-      (hasImg ? image(p.cover.src, p.cover.alt, { eager: opts.eager, position: p.cover.position }) : "") +
+      (hasImg ? image(c.src, c.alt, { eager: opts.eager, position: position }) : "") +
     '</div>';
   }
 
@@ -110,7 +117,7 @@
     return '<div class="figures ' + (cls || "") + (list.length === 1 ? " figures--single" : "") + '" data-gallery>' +
       list.map(function (g, i) {
         var contain = g.fit === "contain";
-        return '<figure class="figure' + (g.size === "narrow" ? " figure--narrow" : "") + '" data-media>' +
+        return '<figure class="figure' + (g.size ? " figure--" + esc(g.size) : "") + '" data-media>' +
           '<button type="button" class="figure__open" data-index="' + i + '" data-src="' + esc(g.src) + '" data-caption="' + esc(t(g.caption)) + '" data-alt="' + esc(t(g.alt)) + '">' +
             '<span class="media media--photo' + (contain ? " media--contain" : "") + '"' + (g.ratio ? ' style="aspect-ratio:' + esc(g.ratio) + '"' : "") + ">" + image(g.src, g.alt, { position: g.position }) + "</span>" +
             '<span class="visually-hidden">' + esc(u("gallery.open")) + "</span>" +
@@ -176,7 +183,7 @@
     var featured = site.featuredProjects.map(projectById).filter(Boolean).map(function (p, i) {
       return '<article class="feature feature--' + (i + 1) + '" data-reveal>' +
         '<a class="feature__link" href="#/work/' + esc(p.id) + '">' +
-          cover(p, { ratio: ["wide", "tall", "card", "wide"][i % 4] }) +
+          cover(p, { ratio: "card" }) +
           '<div class="feature__text">' +
             '<p class="meta-row"><span class="num">' + pad(i + 1) + '</span><span>' + esc(t(p.category)) + "</span>" + (p.year ? "<span>" + esc(t(p.year)) + "</span>" : "") + "</p>" +
             '<h3 class="feature__title display">' + esc(p.title) + "</h3>" +

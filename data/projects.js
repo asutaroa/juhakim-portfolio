@@ -9,10 +9,14 @@
    - filters   Any of: "business", "digital", "research", "creative".
    - category  Short label shown on cards.
    - status    What kind of project it is (prototype, academic, business…).
-   - cover     { src, alt, fit, position } or null. Null renders a typographic cover.
-               fit: "cover" (default) fills the frame — for photographs; set `position`
-               (e.g. "50% 30%") to choose the crop. fit: "contain" shows the whole image
-               on a stone mat — use it for posters, slides and screenshots.
+   - cover     { src, alt, ratio, fit, position, cardFit, cardPosition } or null
+               (null renders a typographic cover).
+               ratio: the image's own proportions ("1800 / 1180"); the project page's
+                 large image uses them, so it is always shown whole and fills its frame.
+               fit (cards): "cover" fills the card — photographs; "contain" shows the
+                 whole image on a thin stone mat — documents whose edges matter.
+               cardFit / cardPosition: override for cards only, e.g. a screenshot that
+                 can be cropped slightly so the card feels full ("50% 0%" = keep the top).
    - tone      Optional colour of the typographic cover: "stone" (default), "sand" or "ink".
    - summary   One or two sentences for cards.
    - note      Optional disclaimer (e.g. not affiliated with a brand).
@@ -38,7 +42,7 @@ window.PORTFOLIO.projects = [
     filters: ["research", "digital"],
     category: { en: "Research & Digital Product", ko: "리서치 · 디지털 프로덕트" },
     status: { en: "Team research project · Platform prototype", ko: "팀 연구 프로젝트 · 플랫폼 프로토타입" },
-    cover: { src: "images/web/reweft.jpg", fit: "contain",
+    cover: { src: "images/web/reweft.jpg", ratio: "1800 / 1180", cardFit: "cover", cardPosition: "50% 0%", fit: "contain",
              alt: { en: "Reweft dashboard suggesting a 3-way fabric exchange between fictional companies", ko: "가상 기업 간 3자 원단 교환을 제안하는 Reweft 대시보드 화면" } },
     summary: {
       en: "Team research that adapts kidney exchange mechanisms to textile deadstock markets, tested through computational simulation and translated into an interactive B2B platform prototype.",
@@ -107,7 +111,7 @@ window.PORTFOLIO.projects = [
              "후속 과제로 실제 수용 조건과 운송 견적을 활용한 검증, 그리고 Reweft를 통한 원단 공급업체 대상 파일럿을 제안했습니다."]
       } },
       { key: "poster", figure: {
-        src: "images/web/reweft-poster.jpg", fit: "contain", ratio: "1695 / 2400", size: "narrow",
+        src: "images/web/reweft-poster.jpg", fit: "contain", ratio: "1695 / 2400", size: "poster",
         alt: { en: "Research poster: Adapting Kidney Exchange Mechanisms to Textile Deadstock Markets", ko: "연구 포스터: 신장 교환 메커니즘의 재고 원단 시장 적용" },
         caption: { en: "Research poster, SUNY Korea 2026 Research Challenge. Click to enlarge, or open the PDF below.", ko: "SUNY Korea 2026 Research Challenge 연구 포스터. 클릭하면 크게 볼 수 있으며, 아래에서 PDF로도 열 수 있습니다." }
       } }
@@ -132,7 +136,7 @@ window.PORTFOLIO.projects = [
     filters: ["business", "creative"],
     category: { en: "Retail & Business", ko: "리테일 · 비즈니스" },
     status: { en: "Campus retail initiative", ko: "캠퍼스 리테일 프로젝트" },
-    cover: { src: "images/web/style-shop.jpg", fit: "contain",
+    cover: { src: "images/web/style-shop.jpg", ratio: "1800 / 1012", cardFit: "cover", cardPosition: "50% 50%", fit: "contain",
              alt: { en: "The Style Shop Korea: store interior and SUNY Korea merchandise on display", ko: "The Style Shop Korea 매장 내부와 진열된 SUNY Korea 머천다이즈" } },
     summary: {
       en: "The launch of SUNY Korea's campus retail initiative, from planning through its soft opening and official opening ceremony.",
@@ -180,7 +184,7 @@ window.PORTFOLIO.projects = [
     filters: ["digital", "creative"],
     category: { en: "Brand Experience & Web", ko: "브랜드 경험 · 웹" },
     status: { en: "Academic project", ko: "학업 프로젝트" },
-    cover: { src: "images/web/chanel-digital.jpg", fit: "contain", alt: { en: "Homepage of the Chanel Spring 2027 concept website", ko: "샤넬 Spring 2027 컨셉 웹사이트 메인 화면" } },
+    cover: { src: "images/web/chanel-digital.jpg", ratio: "1800 / 1066", cardFit: "cover", cardPosition: "50% 35%", fit: "contain", alt: { en: "Homepage of the Chanel Spring 2027 concept website", ko: "샤넬 Spring 2027 컨셉 웹사이트 메인 화면" } },
     summary: {
       en: "A concept website that presents an imagined Chanel Spring 2027 collection as one connected digital experience.",
       ko: "가상의 샤넬 Spring 2027 컬렉션을 하나의 디지털 경험으로 구성한 컨셉 웹사이트."
@@ -217,7 +221,7 @@ window.PORTFOLIO.projects = [
     filters: ["digital", "research"],
     category: { en: "Sustainability & Digital Service", ko: "지속가능성 · 디지털 서비스" },
     status: { en: "Research Challenge project · Web prototype", ko: "Research Challenge 출품작 · 웹 프로토타입" },
-    cover: { src: "images/web/closet-coach.jpg", fit: "contain", alt: { en: "Closet Coach prototype: garment analysis screen", ko: "Closet Coach 프로토타입의 의류 분석 화면" } },
+    cover: { src: "images/web/closet-coach.jpg", ratio: "1800 / 967", fit: "contain", alt: { en: "Closet Coach prototype: garment analysis screen", ko: "Closet Coach 프로토타입의 의류 분석 화면" } },
     summary: {
       en: "An AI-powered digital wardrobe concept that makes the environmental impact of clothing easier to understand and act on.",
       ko: "옷의 환경적 영향을 쉽게 이해하고 행동으로 옮길 수 있도록 돕는 AI 기반 디지털 옷장 서비스 컨셉."
@@ -257,7 +261,7 @@ window.PORTFOLIO.projects = [
     filters: ["business", "creative"],
     category: { en: "Entrepreneurship & Retail", ko: "창업 · 리테일" },
     status: { en: "Independent business", ko: "개인 사업" },
-    cover: { src: "images/web/shugong-vintage.jpg", fit: "contain",
+    cover: { src: "images/web/shugong-vintage.jpg", ratio: "1800 / 1349", fit: "contain",
              alt: { en: "Shugong Vintage product listings on the Bunjang marketplace", ko: "번개장터에 등록된 Shugong Vintage 상품 목록" } },
     summary: {
       en: "An independent vintage fashion business, run from March 2023 to August 2025, built on pieces sourced from Japan.",
@@ -296,7 +300,7 @@ window.PORTFOLIO.projects = [
     filters: ["research"],
     category: { en: "Consumer Research", ko: "소비자 리서치" },
     status: { en: "Academic research poster", ko: "연구 포스터 · 학업 과제" },
-    cover: { src: "images/web/purchasing-individuality.jpg", fit: "contain", alt: { en: "Research poster: Why Gen Z buys secondhand — identity over sustainability", ko: "리서치 포스터: Z세대가 중고 의류를 사는 이유 — 지속가능성보다 정체성" } },
+    cover: { src: "images/web/purchasing-individuality.jpg", ratio: "1800 / 1273", fit: "contain", alt: { en: "Research poster: Why Gen Z buys secondhand — identity over sustainability", ko: "리서치 포스터: Z세대가 중고 의류를 사는 이유 — 지속가능성보다 정체성" } },
     summary: {
       en: "A research poster on why Gen Z buys secondhand clothing — and why self-expression matters as much as price or sustainability.",
       ko: "Z세대가 중고 의류를 구매하는 이유, 그리고 가격이나 지속가능성만큼 자기표현이 중요하다는 점을 다룬 리서치 포스터."
@@ -330,7 +334,7 @@ window.PORTFOLIO.projects = [
     filters: ["business"],
     category: { en: "Market Entry Strategy", ko: "시장 진출 전략" },
     status: { en: "Brand strategy project · Academic", ko: "브랜드 전략 프로젝트 · 학업 과제" },
-    cover: { src: "images/web/bbw-korea.jpg", fit: "contain", alt: { en: "Seoul, Scented — campaign visual for the Bath & Body Works Korea proposal", ko: "Seoul, Scented — Bath & Body Works Korea 제안 캠페인 비주얼" } },
+    cover: { src: "images/web/bbw-korea.jpg", ratio: "1800 / 1010", cardFit: "cover", cardPosition: "50% 50%", fit: "contain", alt: { en: "Seoul, Scented — campaign visual for the Bath & Body Works Korea proposal", ko: "Seoul, Scented — Bath & Body Works Korea 제안 캠페인 비주얼" } },
     summary: {
       en: "A localization strategy for bringing Bath & Body Works to Korea, grounded in local consumer insight.",
       ko: "한국 소비자 인사이트를 바탕으로 Bath & Body Works의 한국 시장 진출 전략을 제안한 프로젝트."
@@ -367,7 +371,7 @@ window.PORTFOLIO.projects = [
     filters: ["digital", "business"],
     category: { en: "Fashion Tech & Service Planning", ko: "패션테크 · 서비스 기획" },
     status: { en: "Digital product concept", ko: "디지털 프로덕트 컨셉" },
-    cover: { src: "images/web/closetsync.jpg", fit: "contain", alt: { en: "Lean Canvas for ClosetSync, an AI digital wardrobe and smart mirror", ko: "AI 디지털 옷장 · 스마트 미러 ClosetSync의 린 캔버스" } },
+    cover: { src: "images/web/closetsync.jpg", ratio: "1800 / 1008", fit: "contain", alt: { en: "Lean Canvas for ClosetSync, an AI digital wardrobe and smart mirror", ko: "AI 디지털 옷장 · 스마트 미러 ClosetSync의 린 캔버스" } },
     summary: {
       en: "A fashion-tech service concept that connects personal wardrobe data through a smart mirror.",
       ko: "스마트 미러를 통해 개인의 옷장 데이터를 연결하는 패션테크 서비스 기획."
@@ -401,7 +405,7 @@ window.PORTFOLIO.projects = [
     filters: ["creative"],
     category: { en: "Creative Direction & Fashion Film", ko: "크리에이티브 디렉션 · 패션 필름" },
     status: { en: "Academic creative project", ko: "크리에이티브 학업 프로젝트" },
-    cover: { src: "images/web/ctrl-ugly.jpg", fit: "cover", position: "50% 40%", alt: { en: "Still from the CTRL + UGLY fashion film", ko: "CTRL + UGLY 패션 필름의 한 장면" } },
+    cover: { src: "images/web/ctrl-ugly.jpg", ratio: "1566 / 852", fit: "cover", position: "50% 40%", alt: { en: "Still from the CTRL + UGLY fashion film", ko: "CTRL + UGLY 패션 필름의 한 장면" } },
     summary: {
       en: "A fashion film, magazine and presentation exploring digital identity and standards of beauty.",
       ko: "디지털 정체성과 미의 기준을 주제로 제작한 패션 필름, 매거진, 프레젠테이션."

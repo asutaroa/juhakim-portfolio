@@ -48,11 +48,7 @@ window.PORTFOLIO.experience = [
       { label: { en: "Official Instagram", ko: "공식 인스타그램" }, url: "https://www.instagram.com/merchandisingsocietyclub/" }
     ],
     project: null,
-    images: [
-      { src: "images/web/msc-01.jpg", ratio: "4 / 3",
-        alt: { en: "Juha Kim during a Merchandising Society Club activity, with garment samples in the background", ko: "Merchandising Society Club 활동 중인 김주하, 뒤로 의류 샘플이 보이는 모습" },
-        caption: { en: "Merchandising Society Club activity.", ko: "Merchandising Society Club 활동 모습." } }
-    ]
+    images: []
   },
   {
     id: "style-shop-coordinator",

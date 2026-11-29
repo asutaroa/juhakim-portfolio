@@ -1,6 +1,6 @@
 # Content & asset checklist
 
-What is still open after revision 3, 29 November 2026, `portfolio-redesign` branch.
+What is still open after revision 4, 29 November 2026, `portfolio-redesign` branch.
 Everything answered so far is already on the site. Where details were uncertain, the site uses neutral wording, so nothing below blocks the layout.
 
 **Legend:** 🔴 before deployment · 🟡 recommended · ⚪ optional (can be added after launch)
@@ -18,7 +18,7 @@ Everything answered so far is already on the site. Where details were uncertain,
 | `style-shop.jpg` (was a PNG inside; converted to a real JPEG) | `images/style-shop.jpg` + `images/web/style-shop.jpg` | Style Shop cover (Home, Work, project page) |
 | `shugong-vintage.jpg` | `images/shugong-vintage.jpg` + `images/web/shugong-vintage.jpg` | Shugong Vintage cover |
 | `shugong-vintage-01.jpg` | `images/shugong-vintage-01.jpg` + `images/web/shugong-vintage-01.jpg` | Shugong Vintage gallery |
-| `msc-01.jpg` | `images/msc-01.jpg` + `images/web/msc-01.jpg` | Experience: Merchandising Society Club |
+| `msc-01.jpg` | — | Removed at your request; not published (the original remains in `portfolio-assets/`) |
 
 The originals in `portfolio-assets/` are untouched. That folder is excluded from git, so it never gets published.
 
@@ -45,7 +45,6 @@ All of these are optional. Pages without them look complete: no empty frames and
 | M2 | Provost's Award 2025 | Ceremony photo or certificate | `images/provosts-award-2025-01.jpg` (`-02`…) | JPG, ≥ 2000 px | Recognition, under the award | 🟡 |
 | M3 | Pumba Special Award 2026 | Photos of *The Wandering Clown Parade* collection, runway or certificate | `images/pumba-special-award-01.jpg` (`-02`…) | JPG, ≥ 2000 px | Recognition, under the award | 🟡 |
 | M4 | The Style Shop Korea | Opening day, ceremony or team photos (the cover is a store collage) | `images/style-shop-01.jpg` (`-02`…) | JPG, ≥ 2000 px, landscape | Project gallery | 🟡 |
-| M5 | Merchandising Society Club | More activity photos | `images/msc-02.jpg` (`-03`…) | JPG, ≥ 2000 px | Experience, MSC entry | ⚪ |
 | M6 | Preview in Seoul | On-site photos | `images/preview-in-seoul-01.jpg` (`-02`…) | JPG, ≥ 2000 px | Experience entry | ⚪ |
 | M7 | Reweft | More platform screens (Marketplace, My Preferences…) | `images/reweft-02.png` (`-03`…) | PNG, ≥ 2000 px wide | Project gallery, shown whole | ⚪ |
 | M8 | Chanel, Closet Coach, BBW, ClosetSync, CTRL + UGLY | Extra screens, slides, film stills or magazine spreads | `images/<project-id>-01.jpg`, e.g. `images/chanel-digital-01.png` | PNG/JPG, ≥ 2000 px | Project galleries | ⚪ |
